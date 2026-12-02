@@ -4,7 +4,7 @@ import posthog from "posthog-js";
 
 import { analyticsAllowed, onConsentChange } from "@/lib/consent";
 
-type LeadMethod = "contact_form" | "book_call" | "fit_check";
+type LeadMethod = "contact_form" | "book_call" | "fit_check" | "lead_response_test";
 
 type GtagWindow = Window & {
   dataLayer?: unknown[];

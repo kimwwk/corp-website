@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...resources.map((r) => resourcePath(r.slug)),
     "/ai-starters",
     "/fit-check",
+    "/lead-response-test",
     "/audit",
     "/about",
     "/book",

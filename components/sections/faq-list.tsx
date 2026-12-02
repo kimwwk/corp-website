@@ -18,13 +18,17 @@ import { cn } from "@/lib/utils";
  * `hidden`; after hydration they become `hidden="until-found"`), so crawlers
  * read every answer and find-in-page opens the matching one. They still look
  * closed: the hidden panel takes no space.
+ *
+ * `body` (optional) renders in place of `answer` when an answer carries
+ * inline links (linkInline). `answer` stays the plain-text version, so the
+ * FAQPage JSON-LD keeps reading the same strings.
  */
 export function FaqList({
   faqs,
   split = false,
   className,
 }: {
-  faqs: { question: string; answer: string }[];
+  faqs: { question: string; answer: string; body?: React.ReactNode }[];
   /** In a split Section: drops the top margin on `lg`. */
   split?: boolean;
   className?: string;
@@ -45,7 +49,7 @@ export function FaqList({
               {faq.question}
             </AccordionTrigger>
             <AccordionContent className="pb-5 leading-relaxed text-muted-foreground">
-              <p>{faq.answer}</p>
+              <p>{faq.body ?? faq.answer}</p>
             </AccordionContent>
           </AccordionItem>
         ))}
