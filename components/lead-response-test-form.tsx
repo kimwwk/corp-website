@@ -194,9 +194,10 @@ export function LeadResponseTestForm({
           <Check className="size-5 text-primary" />
         </div>
         <div>
-          <h2 className="mb-2 font-semibold text-foreground">Your test is booked.</h2>
+          <h2 className="mb-2 font-semibold text-foreground">Request received.</h2>
           <p className="leading-relaxed text-muted-foreground">
-            We&apos;ll send the enquiry within 2 business days and email your
+            We&apos;ll check the details, send the enquiry within 2 business
+            days and email your
             report to <span className="font-medium text-foreground">{email.trim()}</span>{" "}
             from kimwong@kivov.ca. Keep the test to yourself, so your team
             answers the way they usually do.
@@ -374,7 +375,7 @@ export function LeadResponseTestForm({
         <label
           className={cn(
             "relative flex min-h-11 cursor-pointer items-start gap-3 rounded-xl bg-card px-4 py-3.5 text-left text-sm leading-relaxed ring-1 transition-all duration-200 has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-            choiceRing(consent),
+            errors.consent && !consent ? "ring-2 ring-destructive" : choiceRing(consent),
           )}
         >
           <input

@@ -539,8 +539,8 @@ One system, defined in `app/globals.css`:
   can link a use case while the JSON-LD keeps plain text. The form's radio and consent rows reuse
   the Fit Check option states (hairline ring, green ring and filled indicator when picked).
   Use-case pages take optional inline links (`links` on the use case): the phrase, found once in a
-  problem paragraph or an FAQ answer, renders as a tracked `linkInline` link (AI Receptionist and
-  AI Follow-Up Emails → /lead-response-test).
+  problem paragraph or an FAQ answer, renders as a tracked `linkInline` link (AI Receptionist →
+  /lead-response-test).
 - **2026-11-25** — Contact form and booking. `ContactForm`: "What you're after" (a dropdown of the
   old audit / Build With You / Build For You offers) becomes "What can I help with?", six choice
   cards for the current offer (Website Management, AI Automation, AI Workflow Audit, Build With

@@ -12,6 +12,7 @@ import {
   StepRows,
 } from "@/components/sections";
 import { TrackedLink } from "@/components/tracked-link";
+import { servicePath } from "@/content/services";
 import { pathForUseCase } from "@/content/use-cases";
 import type { UseCaseSlug } from "@/content/types";
 import { breadcrumbs, faqPage, pageMetadata, service } from "@/lib/seo";
@@ -19,8 +20,8 @@ import { cn } from "@/lib/utils";
 
 /*
  * Free Lead Response Test (2026-12-02). A business owner gives us their
- * website; Kivov sends one realistic enquiry, watches the replies for 72
- * hours and Kim emails a report. The page only collects the request: the
+ * website; Kivov sends one realistic enquiry, watches the replies for 3
+ * business days and Kim emails a report. The page only collects the request: the
  * form posts to the same n8n webhook as the contact form (see
  * components/lead-response-test-form.tsx).
  *
@@ -31,7 +32,7 @@ import { cn } from "@/lib/utils";
  * volume; "speed to lead" (17 a month in Toronto, 83 in Canada) is the
  * closest measured phrase. Its page 1 is mostly guides, so it goes in the
  * title as a second phrase and the h1 and slug stay. The AI Receptionist
- * and AI Follow-Up Emails use cases link here.
+ * use case links here.
  */
 const SOURCE_PAGE = "lead-response-test";
 const PATH = "/lead-response-test";
@@ -85,10 +86,10 @@ const steps = [
   },
   {
     title: "We send one enquiry.",
-    body: "Within 2 business days, written the way a real customer of your kind of business would write.",
+    body: "On a weekday morning within 2 business days, written the way a real customer of your kind of business would write.",
   },
   {
-    title: "We watch for 72 hours.",
+    title: "We watch for 3 business days.",
     body: "Every reply, automatic or from a person, with the time it arrived.",
   },
   {
@@ -129,6 +130,11 @@ const faqs = [
       "The time to the first reply and to the first reply from a person, whether anyone followed up, what the replies said, and one change to make first.",
   },
   {
+    question: "What will the enquiry ask?",
+    answer:
+      "A question a new customer of your kind of business would ask, such as availability or price. It stops before booking anything, so no appointment slot is taken.",
+  },
+  {
     question: "What kinds of businesses is it for?",
     answer:
       "Any business that takes enquiries through a website form or an email address: clinics, law firms, trades, agencies and more.",
@@ -136,12 +142,21 @@ const faqs = [
   {
     question: "What happens after the report?",
     answer:
-      "That's up to you. If replies are slow, we can talk through options such as an AI receptionist or automatic follow-up emails.",
+      "That's up to you. If replies are slow, we can talk through ways to answer faster, such as AI automation that drafts your replies for review, or an AI receptionist for calls.",
     body: (
       <>
-        That&apos;s up to you. If replies are slow, we can talk through options
-        such as an <UseCaseLink slug="ai-receptionist">AI receptionist</UseCaseLink>{" "}
-        or <UseCaseLink slug="ai-follow-up-emails">automatic follow-up emails</UseCaseLink>.
+        That&apos;s up to you. If replies are slow, we can talk through ways to
+        answer faster, such as{" "}
+        <TrackedLink
+          href={servicePath("ai-automation")}
+          event="service_link_clicked"
+          eventProps={{ source_page: SOURCE_PAGE, service: "ai-automation", cta_location: "faq" }}
+          className={linkInline}
+        >
+          AI automation
+        </TrackedLink>{" "}
+        that drafts your replies for review, or an{" "}
+        <UseCaseLink slug="ai-receptionist">AI receptionist</UseCaseLink> for calls.
       </>
     ),
   },
@@ -154,7 +169,7 @@ const pageJsonLd = [
   service({
     name: "Lead Response Test",
     description:
-      "We send one realistic enquiry through a business's contact form or email, record every reply for 72 hours, and email a report with the reply times and the one thing to fix first.",
+      "We send one realistic enquiry through a business's contact form or email, record every reply for 3 business days, and email a report with the reply times and the one thing to fix first.",
     path: PATH,
     price: 0,
     serviceType: "Lead response testing",
@@ -198,7 +213,7 @@ export default function LeadResponseTestPage() {
       <Section
         flush
         eyebrow="What you get back"
-        title="Four things we measure from one real enquiry"
+        title="4 things we measure from one real enquiry"
       >
         <LedgerList items={measures} columns={2} className="mt-8" />
       </Section>
@@ -207,7 +222,7 @@ export default function LeadResponseTestPage() {
       <Section
         staggered
         eyebrow="How it works"
-        title="Four steps, about a week from request to report"
+        title="4 steps, about a week from request to report"
       >
         <StepRows steps={steps} />
       </Section>
@@ -218,7 +233,7 @@ export default function LeadResponseTestPage() {
         title="Many enquiries wait a day or more"
         lead={
           <>
-            In a{" "}
+            In a 2011{" "}
             <a
               href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads"
               target="_blank"
@@ -238,7 +253,7 @@ export default function LeadResponseTestPage() {
         id="request"
         eyebrow="Request your test"
         title="Where should we send the enquiry?"
-        lead="It takes a minute. Only you will know a test is coming."
+        lead="It takes a minute. Only you will know a test is coming, and the report comes from kimwong@kivov.ca."
       >
         <div className={cn(cardSurface, "mt-10 max-w-3xl p-6 sm:p-8")}>
           <LeadResponseTestForm sourcePage={SOURCE_PAGE} />
