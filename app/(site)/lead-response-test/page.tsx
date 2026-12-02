@@ -132,7 +132,7 @@ const faqs = [
   {
     question: "What will the enquiry ask?",
     answer:
-      "A question a new customer of your kind of business would ask, such as availability or price. It stops before booking anything, so no appointment slot is taken.",
+      "A question a new customer of your kind of business would ask, such as availability or price. It stops before booking anything, so your calendar stays as it is.",
   },
   {
     question: "What kinds of businesses is it for?",
@@ -213,7 +213,7 @@ export default function LeadResponseTestPage() {
       <Section
         flush
         eyebrow="What you get back"
-        title="4 things we measure from one real enquiry"
+        title="4 things we measure from one test enquiry"
       >
         <LedgerList items={measures} columns={2} className="mt-8" />
       </Section>

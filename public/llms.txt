@@ -34,7 +34,7 @@ Key facts:
 - [AI Starters](https://kivov.ca/ai-starters/): The ways to start with AI, with prices: the free Workflow Fit Check, the Workflow-First AI Audit and Build With You.
 - [AI Workflow Audit](https://kivov.ca/audit/): What the audit covers, what it won't do, and how it runs.
 - [Free Workflow Fit Check](https://kivov.ca/fit-check/): The free three-minute self-assessment.
-- [Free Lead Response Test](https://kivov.ca/lead-response-test/): Kivov sends one realistic enquiry through a business's contact form or email, records every reply for 72 hours, and emails a report with the reply times and one thing to fix first. Free, one test per business.
+- [Free Lead Response Test](https://kivov.ca/lead-response-test/): Kivov sends one realistic enquiry through a business's contact form or email, records every reply for 3 business days, and emails a report with the reply times and one thing to fix first. Free, one test per business.
 - [About Kim Wong](https://kivov.ca/about/): Founder background and why Kivov exists.
 - [Book a call](https://kivov.ca/book/): Schedule a free 30-minute video call.
 - [Contact](https://kivov.ca/contact/): Send a message.

@@ -364,7 +364,7 @@ export function LeadResponseTestForm({
           id="lrt-notes"
           name="notes"
           rows={3}
-          placeholder="For example: we only take new patients on weekdays."
+          placeholder="For example: we answer new enquiries on weekdays only."
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           className="min-h-24 resize-y bg-card"
