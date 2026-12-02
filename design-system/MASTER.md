@@ -259,6 +259,8 @@ New sections are **composed from these**, never re-typed from the recipes above:
   to the top (`items-start`), so each name follows its own quote
 - **`ProofSections`** — vocabulary #9: labelled proof items from `content/proof.ts`
 - **`FaqList`** — the hairline accordion FAQ (eyebrow "FAQ"); plain-text answers feed FAQPage JSON-LD.
+  An answer that needs inline links passes them as an optional `body` (links in `linkInline`), which
+  renders in place of the plain `answer`; `answer` stays the text the JSON-LD reads.
   Questions in `text-base md:text-lg font-medium text-foreground`. The trigger takes `gap-4`, so a
   long question keeps 16px clear of the chevron. `split` (inside a split Section) drops its top
   margin on `lg`, so the list starts level with the eyebrow.
@@ -530,6 +532,15 @@ One system, defined in `app/globals.css`:
 
 ## Changelog
 
+- **2026-12-02** — /lead-response-test (free Lead Response Test request page), composed from the
+  kit: `<Band hero="page">`, `<Section>` + `<LedgerList>` / `<StepRows>`, the request form on the
+  card surface (`cardSurface`, as on /contact), split FAQ. `FaqList` items take an optional `body`
+  (a node with `linkInline` links) that renders in place of the plain-text `answer`, so an answer
+  can link a use case while the JSON-LD keeps plain text. The form's radio and consent rows reuse
+  the Fit Check option states (hairline ring, green ring and filled indicator when picked).
+  Use-case pages take optional inline links (`links` on the use case): the phrase, found once in a
+  problem paragraph or an FAQ answer, renders as a tracked `linkInline` link (AI Receptionist →
+  /lead-response-test).
 - **2026-11-25** — Contact form and booking. `ContactForm`: "What you're after" (a dropdown of the
   old audit / Build With You / Build For You offers) becomes "What can I help with?", six choice
   cards for the current offer (Website Management, AI Automation, AI Workflow Audit, Build With
