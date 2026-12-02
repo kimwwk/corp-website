@@ -11,6 +11,7 @@ import {
 } from "@/components/sections";
 import { leadCtas, startsWithCall } from "@/components/templates/ctas";
 import { RelatedReading } from "@/components/templates/related-reading";
+import { TrackedLink } from "@/components/tracked-link";
 import { proofItems } from "@/content/proof";
 import { sectionHeadings } from "@/content/section-headings";
 import { serviceBySlug, servicePath } from "@/content/services";
@@ -37,7 +38,43 @@ import { breadcrumbs, faqPage } from "@/lib/seo";
  * call" plus the link back to the parent service in the closing band. The
  * rest show "Free Fit Check" plus "Or book a free call" in both, with no
  * parent-service link.
+ *
+ * Inline links: `useCase.links` turns one phrase in a problem paragraph or
+ * an FAQ answer into a tracked linkInline link (e.g. AI Receptionist → the
+ * Lead Response Test). The build fails if a phrase is missing or repeated.
  */
+const linkInline =
+  "rounded-sm font-medium text-primary underline decoration-2 decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary";
+
+type InlineLink = NonNullable<UseCase["links"]>[number];
+
+/* `text` with the page's inline link in place, or `undefined` when it holds
+   none (FaqList then renders the plain answer). */
+function withLink(
+  text: string,
+  links: InlineLink[],
+  src: string,
+  location: "problem" | "faq",
+) {
+  const link = links.find((l) => text.includes(l.text));
+  if (!link) return undefined;
+  const at = text.indexOf(link.text);
+  return (
+    <>
+      {text.slice(0, at)}
+      <TrackedLink
+        href={link.href}
+        event={link.event}
+        eventProps={{ source_page: src, cta_location: location }}
+        className={linkInline}
+      >
+        {link.text}
+      </TrackedLink>
+      {text.slice(at + link.text.length)}
+    </>
+  );
+}
+
 export function UseCasePage({ useCase }: { useCase: UseCase }) {
   const src = useCase.slug;
   const path = pathForUseCase(useCase.slug);
@@ -51,6 +88,16 @@ export function UseCasePage({ useCase }: { useCase: UseCase }) {
   const faqsForLd = useCase.faqs
     .filter((f) => !isTodo(f.question) && !isTodo(f.answer))
     .map((f) => ({ question: f.question, text: f.answer }));
+  const links = useCase.links ?? [];
+  const prose = [...useCase.problem, ...useCase.faqs.map((f) => f.answer)];
+  for (const l of links) {
+    const n = prose.join("\n").split(l.text).length - 1;
+    if (n !== 1) {
+      throw new Error(
+        `Use case ${useCase.slug}: link text "${l.text}" appears ${n} times in the problem and FAQ answers (want 1)`,
+      );
+    }
+  }
 
   const jsonLd = [
     breadcrumbs(path, useCase.name, [{ path: "/use-cases", name: "Use Cases" }]),
@@ -80,7 +127,7 @@ export function UseCasePage({ useCase }: { useCase: UseCase }) {
       <Section flush eyebrow="The problem" title={h.problem}>
         <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed">
           {useCase.problem.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
+            <p key={i}>{withLink(paragraph, links, src, "problem") ?? paragraph}</p>
           ))}
         </div>
       </Section>
@@ -133,7 +180,13 @@ export function UseCasePage({ useCase }: { useCase: UseCase }) {
       {/* 7 — Questions */}
       {useCase.faqs.length ? (
         <Section staggered layout="split" eyebrow="FAQ" title={h.questions}>
-          <FaqList split faqs={useCase.faqs} />
+          <FaqList
+            split
+            faqs={useCase.faqs.map((f) => ({
+              ...f,
+              body: withLink(f.answer, links, src, "faq"),
+            }))}
+          />
         </Section>
       ) : null}
 

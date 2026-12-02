@@ -225,6 +225,10 @@ export type UseCase = {
   /** Up to 5. */
   faqs: Faq[];
   closing: { title: string; lead?: string };
+  /** Inline links in the page's prose. Each `text` appears exactly once in
+      the problem paragraphs and FAQ answers, and renders there as a tracked
+      inline link (linkInline) to `href`. The FAQ JSON-LD keeps the plain text. */
+  links?: { text: string; href: string; event: string }[];
 };
 
 export type Block =

@@ -55,6 +55,7 @@ const PAGES = [
   ["/about/", null],
   ["/contact/", null],
   ["/fit-check/", null],
+  ["/lead-response-test/", "speed to lead"],
   ["/audit/", null],
   ["/book/", null],
   ["/thanks/", null],

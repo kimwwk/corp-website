@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { LeadResponseTestForm } from "@/components/lead-response-test-form";
 import {
   Band,
@@ -13,7 +14,7 @@ import {
 import { TrackedLink } from "@/components/tracked-link";
 import { pathForUseCase } from "@/content/use-cases";
 import type { UseCaseSlug } from "@/content/types";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs, faqPage, pageMetadata, service } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 /*
@@ -25,16 +26,21 @@ import { cn } from "@/lib/utils";
  *
  * Sections: hero band · What you get back · How it works · Why it matters ·
  * the request form (#request, the hero CTA's target) · FAQ (split).
- * Title, description, h1 and slug are working values; the SEO pass may
- * change them, and adds the JSON-LD and the links from other pages.
+ *
+ * SEO pass (2026-12-02): "lead response test" has no measurable search
+ * volume; "speed to lead" (17 a month in Toronto, 83 in Canada) is the
+ * closest measured phrase. Its page 1 is mostly guides, so it goes in the
+ * title as a second phrase and the h1 and slug stay. The AI Receptionist
+ * and AI Follow-Up Emails use cases link here.
  */
 const SOURCE_PAGE = "lead-response-test";
+const PATH = "/lead-response-test";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Free Lead Response Test | Kivov Digital",
+  title: "Free Lead Response Test: Check Your Speed to Lead | Kivov Digital",
   description:
-    "Find out how fast your business answers a new enquiry. We send one realistic enquiry through your website and email you a report with the reply times and one thing to fix first.",
-  path: "/lead-response-test",
+    "How fast does your business answer a new enquiry? We send one realistic enquiry through your website and email you the reply times and one thing to fix first.",
+  path: PATH,
 });
 
 const linkInline =
@@ -141,9 +147,28 @@ const faqs = [
   },
 ];
 
+/* Structured data: breadcrumbs, the test as a free Service (as the Fit Check
+   is on /ai-starters), and the FAQ from the plain-text answers. */
+const pageJsonLd = [
+  breadcrumbs(PATH, "Lead Response Test"),
+  service({
+    name: "Lead Response Test",
+    description:
+      "We send one realistic enquiry through a business's contact form or email, record every reply for 72 hours, and email a report with the reply times and the one thing to fix first.",
+    path: PATH,
+    price: 0,
+    serviceType: "Lead response testing",
+  }),
+  faqPage(
+    PATH,
+    faqs.map((f) => ({ question: f.question, text: f.answer })),
+  ),
+];
+
 export default function LeadResponseTestPage() {
   return (
     <>
+      <JsonLd graph={pageJsonLd} />
       {/* 1 — Hero band */}
       <Band
         hero="page"

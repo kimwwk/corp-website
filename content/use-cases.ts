@@ -343,7 +343,7 @@ export const useCases: UseCase[] = [
       {
         question: "Is an AI receptionist worth it?",
         answer:
-          "It is worth it when calls go unanswered at busy times and each booking matters. It works best when it follows your booking rules, not only answers the phone.",
+          "It is worth it when calls go unanswered at busy times and each booking matters. It works best when it follows your booking rules, not only answers the phone. Our free lead response test shows how fast your business answers a new enquiry today.",
       },
       {
         question: "What is an AI voice agent?",
@@ -360,6 +360,13 @@ export const useCases: UseCase[] = [
       title: "Take bookings while you are busy.",
       lead: "The free fit check takes 3 minutes, and scheduling and customer questions are among the areas it covers.",
     },
+    links: [
+      {
+        text: "free lead response test",
+        href: "/lead-response-test",
+        event: "lead_response_test_link_clicked",
+      },
+    ],
   },
   {
     slug: "ai-follow-up-emails",
@@ -383,6 +390,7 @@ export const useCases: UseCase[] = [
     problem: [
       "After a client call, someone has to write the recap, list the documents the client needs to send, and file everything in the right folder.",
       "A generic AI draft has no idea who you are, what you sell or how you sound.",
+      "Our free lead response test shows whether a new enquiry gets a reply and a follow-up.",
     ],
     setup: [
       {
@@ -424,6 +432,13 @@ export const useCases: UseCase[] = [
       title: "Let AI draft the follow-up after every call.",
       lead: "The free fit check shows you where your follow-ups get stuck.",
     },
+    links: [
+      {
+        text: "free lead response test",
+        href: "/lead-response-test",
+        event: "lead_response_test_link_clicked",
+      },
+    ],
   },
 ];
 
