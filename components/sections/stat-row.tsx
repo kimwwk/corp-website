@@ -49,7 +49,7 @@ export function StatRow({
             <div
               key={s.label + j}
               className={cn(
-                "py-5",
+                "py-5 md:pr-6",
                 j > 0 && "border-t border-border md:border-t-0 md:border-l md:pl-6",
               )}
             >

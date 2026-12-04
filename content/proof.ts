@@ -12,23 +12,23 @@ import type { Proof, ProofId } from "@/content/types";
 export const lawFirmStats: NonNullable<Proof["stats"]> = [
   {
     n: "+88%",
-    label: "Clicks from people looking for a lawyer",
+    label: "Google clicks from legal searches",
     note: "The 4 weeks to November 30, 2026 vs the 4 weeks before.",
   },
   {
     n: "+26%",
-    label: "Times shown to people looking for a lawyer",
+    label: "Times shown in Google legal searches",
     note: "Same 4 weeks.",
   },
   {
     n: "Top 3",
     label: "New page, first week",
-    note: "A page the firm added on November 24, on its main search.",
+    note: "A page we wrote for the firm on November 24, on the search it targets.",
   },
 ];
 
 export const lawFirmFoot =
-  "Google Search Console data for a real estate and family law firm, counting searches for a type of lawyer rather than the firm's name.";
+  "Google Search Console data for a Canadian real estate and family law firm, counting searches in Canada for legal help rather than the firm's name.";
 
 export const proof: Proof[] = [
   {
@@ -63,8 +63,8 @@ export const proof: Proof[] = [
   {
     id: "law-firm-work",
     label: "Client build",
-    title: "Results for a real estate and family law firm.",
-    body: "The firm now gets more enquiries than before. For a law firm client, we fixed the contact forms and their emails, made every phone number tappable and tracked, set up Search Console and Bing, rewrote the Google Business Profile description, put the firm's Google reviews on its homepage, and we publish its posts with the lawyer's wording unchanged.",
+    title: "Results for a Canadian real estate and family law firm.",
+    body: "The firm now gets more enquiries than before. For this firm, we fixed the contact forms and their emails, made every phone number tappable and tracked, set up Search Console and Bing, rewrote the Google Business Profile description, put the firm's Google reviews on its homepage, and we publish its posts with the lawyer's wording unchanged.",
     stats: lawFirmStats,
     foot: lawFirmFoot,
   },
