@@ -23,12 +23,12 @@ export const lawFirmStats: NonNullable<Proof["stats"]> = [
   {
     n: "Top 3",
     label: "New page on Google, first week",
-    note: "A page we planned and published for the firm on November 24, on its top search.",
+    note: "A page we planned and published for the firm on November 24, on the search it showed up in most.",
   },
 ];
 
 export const lawFirmFoot =
-  "Google Search Console data for a Canadian real estate and family law firm, counting searches in Canada for legal help rather than the firm's name.";
+  "Google Search Console data for a Canadian real estate and family law firm, counting searches in Canada for legal services, such as \"real estate lawyer\".";
 
 export const proof: Proof[] = [
   {
