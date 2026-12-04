@@ -170,8 +170,8 @@ export type Service = {
     howToStart: string;
     questions: string;
   };
-  /** "Results": a stat row (1–3 stats) and its source footnote, rendered as
-      the first section after the hero band. None: no Results section. */
+  /** "Results": a stat row (1–3 stats) and its source footnote, rendered
+      right after Pain points. None: no Results section. */
   results?: { stats: { n: string; label: string }[]; foot: string };
   /** "Pain points": 4–6 problems this service fixes. */
   problems: string[];
@@ -187,7 +187,7 @@ export type Service = {
   /** "How to start": packages (one line each, the package name a plain row heading) or a
       quote after a free call. An `offer` is a price card under the lines (AI Automation:
       Build For You) whose button is the section's one CTA; without one, the section's CTA is
-      "See AI Starters" (AI Consulting). */
+      "See packages and prices" (AI Consulting). */
   howToStart:
     | {
         kind: "packages";

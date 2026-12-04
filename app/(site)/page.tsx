@@ -9,8 +9,6 @@ import {
   CardGrid,
   CtaRow,
   LedgerList,
-  LinkCueArrow,
-  linkCueLabel,
   LinkList,
   MonoLabel,
   Section,
@@ -25,7 +23,7 @@ import { homeSections } from "@/content/home";
 import { sectionHeadings } from "@/content/section-headings";
 import { servicePath, services as servicePages } from "@/content/services";
 import { testimonials } from "@/content/testimonials";
-import { pathForUseCase, useCases } from "@/content/use-cases";
+import { getUseCaseBySlug, pathForUseCase } from "@/content/use-cases";
 import { pageMetadata } from "@/lib/seo";
 
 /*
@@ -37,10 +35,9 @@ import { pageMetadata } from "@/lib/seo";
  * Order (shortened 2026-12-04 so results and specific problems come early;
  * phone visitors left around the old Introduction / Core philosophy): hero ·
  * Pain points · Use Cases · Results · About Kim · How it works · Fit Check
- * band · Services · AI Workflow Audit · Two ways to work together ·
- * Testimonials · closing band. Hero and closing band show "Contact us" plus
- * "See all use cases" (components/templates/ctas.ts); the Fit Check band and
- * the audit section keep their own offer's CTA.
+ * band · Services · Testimonials · closing band. Hero and closing band show
+ * "Contact us" plus "See all use cases" (components/templates/ctas.ts); the
+ * Fit Check band keeps its own offer's CTA.
  *
  * The Services cards, Use Cases strip and Testimonials render from content/.
  * Composed from the section kit (components/sections/).
@@ -66,11 +63,20 @@ const painPoints = [
 const resultStats = [
   { n: "89%", label: "Less time on follow-up emails" },
   { n: "92%", label: "Less time typing in invoices" },
-  { n: "+88%", label: "More Google clicks for a law firm" },
+  { n: "+88%", label: "Google clicks for a law firm" },
 ];
 
 const resultsFoot =
-  "Worked examples from client builds for a Toronto mortgage team and a $10M+ revenue company, and Google Search Console data for a law firm client.";
+  "From client builds: follow-up emails for a Toronto mortgage team went from 15 to 30 minutes each to a 2-minute review, vendor invoices for a $10M+ revenue company from 1 hour a day to 5 minutes, and a law firm client's Google clicks grew from October to November 2026.";
+
+/* The Use Cases strip's order on Home (content/use-cases.ts keeps its own). */
+const homeUseCases = [
+  "ai-receptionist",
+  "ai-follow-up-emails",
+  "invoice-automation",
+  "law-firm-seo",
+  "wordpress-support",
+] as const;
 
 const steps = [
   {
@@ -88,21 +94,6 @@ const steps = [
   {
     title: "You receive a practical plan",
     body: "Clear next steps, in order, so you know what to do first.",
-  },
-];
-
-const services = [
-  {
-    title: "Build With You",
-    href: "/ai-starters",
-    lead: "For teams that want to remain actively involved in the work.",
-    note: "This is not traditional coaching. We build things with you.",
-  },
-  {
-    title: "Build For You",
-    href: servicePath("ai-automation"),
-    lead: "For businesses that want Kivov to design and implement the solution.",
-    note: "Every project begins with understanding how the work happens. We do not build technology first and ask questions later.",
   },
 ];
 
@@ -149,14 +140,14 @@ export default function HomePage() {
         </p>
       </Section>
 
-      {/* Use Cases strip — every use-case page with its card line
-          (content/use-cases.ts) */}
+      {/* Use Cases strip — every use-case page with its card line, in
+          Home's order (homeUseCases) */}
       <Section
         eyebrow={homeSections.useCases.eyebrow}
         title={homeSections.useCases.title}
       >
         <LinkList
-          links={useCases.map((u) => ({
+          links={homeUseCases.map(getUseCaseBySlug).map((u) => ({
             label: u.name,
             description: u.cardLine,
             href: pathForUseCase(u.slug),
@@ -288,68 +279,6 @@ export default function HomePage() {
             eventProps: { source_page: "home", service: s.slug },
           }))}
         />
-      </Section>
-
-      {/* Audit — condensed, links out */}
-      <Section
-        eyebrow="AI Workflow Audit"
-        title="Before you invest in technology, understand the work."
-      >
-        <p className="mt-6 max-w-3xl leading-relaxed">
-          The AI Workflow Audit is a focused review of one important business
-          process. Kim studies how the work moves today, identifies where
-          time and information are being lost, and gives you a practical plan
-          for improving it.
-        </p>
-        <CtaRow
-          primary={{
-            label: "Book the AI Workflow Audit",
-            href: "/book",
-            event: "audit_cta_clicked",
-            eventProps: { source_page: "home", cta_location: "audit_teaser" },
-          }}
-          secondary={{
-            label: "See what the audit includes",
-            href: "/audit",
-            event: "audit_cta_clicked",
-            eventProps: {
-              source_page: "home",
-              cta_location: "audit_teaser_secondary",
-            },
-          }}
-        />
-      </Section>
-
-      {/* Services teaser rows — each row is one link to where its offer is
-          priced: Build With You on /ai-starters, Build For You on the AI
-          Automation page. Its heading carries the link cue at rest
-          (underline + arrow scaled to the heading), since touch has no hover */}
-      <Section staggered eyebrow="Building with AI" title="Two ways to work together">
-        <div className="mt-8 border-b border-border">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 40}>
-              <TrackedLink
-                href={s.href}
-                event="services_teaser_clicked"
-                eventProps={{ service: s.title }}
-                className="group grid gap-4 border-t border-border py-10 transition-colors hover:bg-card md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:gap-12 md:py-12"
-              >
-                <h3 className="font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.06] font-extrabold tracking-tight text-foreground">
-                  <span className={linkCueLabel}>{s.title}</span>
-                  <LinkCueArrow className="ml-3 inline-block size-[0.75em] align-baseline" />
-                </h3>
-                <div>
-                  <p className="max-w-[30ch] font-mono text-xs font-medium tracking-[0.14em] text-caption uppercase">
-                    {s.lead}
-                  </p>
-                  <p className="mt-4 max-w-[56ch] font-medium text-foreground">
-                    {s.note}
-                  </p>
-                </div>
-              </TrackedLink>
-            </Reveal>
-          ))}
-        </div>
       </Section>
 
       {/* Testimonials — every public testimonial (content/testimonials.ts) */}

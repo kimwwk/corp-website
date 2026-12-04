@@ -34,11 +34,11 @@ function offerPrice(card: OfferCard): { price?: number; unitText?: string } {
 
 /*
  * Service page template (/services/<slug>/). Section order (results and the
- * specific problems first, 2026-12-04): hero band · Results · Use cases ·
- * Pain points · What's included · How it works · Proof · Testimonial(s) ·
- * How to start · Related reading · Questions · closing band. Sections with
- * no content (no results, use cases, proof, testimonials or posts for this
- * service) are left out; the first section after the hero band is `flush`.
+ * specific problems early, 2026-12-04): hero band · Pain points · Results ·
+ * Use cases · What's included · How it works · Proof · Testimonial(s) · How
+ * to start · Related reading · Questions · closing band. Pain points follows
+ * the hero band, so it is `flush`. Sections with no content (no results, use
+ * cases, proof, testimonials or posts for this service) are left out.
  * Related reading lists the resource posts whose `related` is this service
  * or one of its use cases.
  *
@@ -52,7 +52,7 @@ function offerPrice(card: OfferCard): { price?: number; unitText?: string } {
  * - How to start keeps one CTA. Package services list their packages as
  *   plain row headings (no row links), then either the service's own price
  *   card's button (`howToStart.offer`: AI Automation's Build For You) or the
- *   "See AI Starters" button (AI Consulting). Quote services show their line
+ *   "See packages and prices" button (AI Consulting). Quote services show their line
  *   as the section lead and "Book a free call".
  */
 export function ServicePage({ service }: { service: Service }) {
@@ -68,8 +68,6 @@ export function ServicePage({ service }: { service: Service }) {
     throw new Error(`Service ${service.slug} lists use cases but has no headings.useCases`);
   }
   const results = service.results;
-  /* The first section after the hero band drops its border-t. */
-  const first = results ? "results" : cases.length ? "useCases" : "painPoints";
   const start = service.howToStart;
   const offer = start.kind === "packages" ? start.offer : undefined;
   const faqsForLd = service.faqs
@@ -103,21 +101,26 @@ export function ServicePage({ service }: { service: Service }) {
         <CtaRow tone="band" primary={hero.primary} secondary={hero.secondary} />
       </Band>
 
-      {/* 2 — Results */}
+      {/* 2 — Pain points */}
+      <Section
+        flush
+        eyebrow="Pain points"
+        title={h.painPoints}
+        lead={sectionHeadings.painPointsLead}
+      >
+        <LedgerList items={service.problems} columns={2} className="mt-8" />
+      </Section>
+
+      {/* 3 — Results */}
       {results ? (
-        <Section flush eyebrow="Results" title={sectionHeadings.results}>
+        <Section eyebrow="Results" title={sectionHeadings.results}>
           <StatRow stats={results.stats} foot={results.foot} />
         </Section>
       ) : null}
 
-      {/* 3 — Use cases */}
+      {/* 4 — Use cases */}
       {cases.length ? (
-        <Section
-          staggered
-          flush={first === "useCases"}
-          eyebrow="Use cases"
-          title={h.useCases}
-        >
+        <Section staggered eyebrow="Use cases" title={h.useCases}>
           <CardGrid
             columns={cases.length >= 4 ? 4 : cases.length === 3 ? 3 : 2}
             cards={cases.map((u) => ({
@@ -131,16 +134,6 @@ export function ServicePage({ service }: { service: Service }) {
           />
         </Section>
       ) : null}
-
-      {/* 4 — Pain points */}
-      <Section
-        flush={first === "painPoints"}
-        eyebrow="Pain points"
-        title={h.painPoints}
-        lead={sectionHeadings.painPointsLead}
-      >
-        <LedgerList items={service.problems} columns={2} className="mt-8" />
-      </Section>
 
       {/* 5 — What's included */}
       <Section staggered eyebrow="What’s included" title={h.included}>

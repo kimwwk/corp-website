@@ -40,7 +40,7 @@ export const services: Service[] = [
         { n: "89%", label: "Less time on follow-up emails" },
         { n: "92%", label: "Less time typing in invoices" },
       ],
-      foot: "Worked examples from client builds for a Toronto mortgage team and a $10M+ revenue company.",
+      foot: "From client builds: follow-up emails for a Toronto mortgage team went from 15 to 30 minutes each to a 2-minute review, and vendor invoices for a $10M+ revenue company from 1 hour a day to 5 minutes.",
     },
     problems: [
       "You know AI could help, but you are not sure where it belongs.",
@@ -151,9 +151,9 @@ export const services: Service[] = [
     },
     results: {
       stats: [
-        { n: "+88%", label: "More clicks from Google" },
+        { n: "+88%", label: "Clicks from Google" },
         { n: "Top 3", label: "New page's main search, week one" },
-        { n: "+26%", label: "More times shown on Google" },
+        { n: "+26%", label: "Times shown on Google" },
       ],
       foot: "A law firm client, Google Search Console, November vs October 2026, searches for the services the firm offers.",
     },
@@ -269,7 +269,7 @@ export const services: Service[] = [
         { n: "89%", label: "Less time on follow-up emails" },
         { n: "92%", label: "Less time typing in invoices" },
       ],
-      foot: "Worked examples from client builds for a Toronto mortgage team and a $10M+ revenue company.",
+      foot: "From client builds: follow-up emails for a Toronto mortgage team went from 15 to 30 minutes each to a 2-minute review, and vendor invoices for a $10M+ revenue company from 1 hour a day to 5 minutes.",
     },
     problems: [
       "You are copying the same information between platforms.",

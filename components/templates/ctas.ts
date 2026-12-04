@@ -12,8 +12,8 @@ import type { Cta } from "@/components/sections";
  * link would point at the page itself.
  *
  * Sections about one offer keep their own CTA: service "How to start" shows
- * "Book a free call" (Website Management, App Development) or "See AI
- * Starters" (AI Consulting).
+ * "Book a free call" (Website Management, App Development) or "See packages
+ * and prices" (AI Consulting).
  */
 
 /** The hero or closing-band CTAs: "Contact us" as the pill, "See all use
@@ -42,10 +42,10 @@ export function leadCtas(
   };
 }
 
-/* "See AI Starters": AI Consulting's one "How to start" CTA. */
+/* "See packages and prices" (/ai-starters): AI Consulting's one "How to start" CTA. */
 export function aiStartersCta(sourcePage: string, ctaLocation: string): Cta {
   return {
-    label: "See AI Starters",
+    label: "See packages and prices",
     href: "/ai-starters",
     event: "ai_starters_cta_clicked",
     eventProps: { source_page: sourcePage, cta_location: ctaLocation },

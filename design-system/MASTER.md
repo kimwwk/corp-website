@@ -139,7 +139,7 @@ recipes for you.
 | Page `h1` (inner pages) | `font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-[1.02] font-black tracking-[-0.022em] text-balance text-foreground` | ai-starters, about, audit, contact, book, thanks, fit-check; service + use-case heroes (`<Band hero="page">`); overview pages + resource posts (`<PageHeader>`) |
 | Feature `h2` (green bands) | `max-w-3xl font-display text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.05] font-black tracking-tight text-balance text-foreground` (`<Band>`) | featured + closing bands |
 | Section `h2` | `font-display text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.06] font-extrabold tracking-tight text-balance text-foreground` (usually `mt-5 max-w-3xl` after an eyebrow; `<Section>`) | standard cream sections |
-| Card `h3` (large) | `font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.06] font-extrabold tracking-tight text-foreground` | home offer cards |
+| Card `h3` (large) | `font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.06] font-extrabold tracking-tight text-foreground` | reserved: no page uses it since Home's "Two ways to work together" rows left (2026-12-04) |
 | Card `h3` | `font-display text-[clamp(1.55rem,3.4vw,2.5rem)] leading-[1.06] font-extrabold tracking-tight text-foreground` | ai-starters rungs, stat numerals (`<StatRow>`: proof items, Results) |
 | Step numeral | `font-display text-[clamp(2.4rem,6vw,4.2rem)] leading-none font-black text-primary` (`<StepRows>`) | "How it works" ladders (home, audit) |
 | Interlude statement | `<Interlude>` component — `clamp(2rem,5.5vw,4.2rem)`, black, centered, `max-w-[16em]` | between sections |
@@ -179,7 +179,7 @@ constrained `max-w-2xl` (bands) or `max-w-3xl` (`<Section lead>`). Emphasis insi
 | `linkGreen` (on cream) | `inline-flex min-h-11 items-center rounded-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[7px] transition-colors hover:text-primary` (`<CtaRow>` secondary) |
 | `linkLeaf` (on green bands) | same with `decoration-brand-mint` … `hover:text-caption` (`<CtaRow tone="band">` secondary) |
 | `linkInline` (inside prose) | `rounded-sm font-medium text-primary underline decoration-2 decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary` — always via `TrackedLink` when it's a conversion link |
-| Link cue (`linkCueLabel` + `<LinkCueArrow>`, `components/sections/link-cue.tsx`) | how a link that isn't running text shows it is a link: its label in linkGreen's look (`underline decoration-primary decoration-2 underline-offset-[7px]`, `group-hover:text-primary`) + a Lucide `ArrowRight` `size-4 text-primary` right after it that nudges `group-hover:translate-x-1`. **Visible at rest** on every screen — touch has no hover. Never re-type it; three uses: `<CardGrid>` card foot ("Learn more"; not a link of its own, the whole card is the link), every `<LinkList>` row (the label is the row's name), Home's "Two ways to work together" rows (the label is the card-h3 heading; the arrow scales with it, `size-[0.75em] align-baseline`) |
+| Link cue (`linkCueLabel` + `<LinkCueArrow>`, `components/sections/link-cue.tsx`) | how a link that isn't running text shows it is a link: its label in linkGreen's look (`underline decoration-primary decoration-2 underline-offset-[7px]`, `group-hover:text-primary`) + a Lucide `ArrowRight` `size-4 text-primary` right after it that nudges `group-hover:translate-x-1`. **Visible at rest** on every screen — touch has no hover. Never re-type it; two uses: `<CardGrid>` card foot ("Learn more"; not a link of its own, the whole card is the link), every `<LinkList>` row (the label is the row's name). Scaled to a heading, the arrow takes `size-[0.75em] align-baseline` |
 
 **Touch targets.** CTA text links keep linkGreen's `min-h-11`. Small standalone links are at
 least 24px tall: `inline-flex min-h-6 items-center`. The footer wordmark link is
@@ -329,9 +329,9 @@ their colors.
   `components/templates/ctas.ts`. Every service, use-case and resource-post page, the /services
   and /resources overviews, Home and /about's closing band; /use-cases shows "Contact us" alone
   (the link would point at itself). Sections about one offer keep their own CTA: Home's Fit Check
-  band and audit section, service "How to start" (one CTA: "Book a free call" or "See AI
-  Starters" or the offer's price card), and the /audit, /ai-starters, /fit-check, /contact,
-  /book and /lead-response-test pages.
+  band, service "How to start" (one CTA: "Book a free call", "See packages and prices" or the
+  offer's price card), and the /audit, /ai-starters, /fit-check, /contact, /book and
+  /lead-response-test pages.
   *Card-grid exception:* in a card grid each card may carry one CTA; at most one filled-primary
   per surface (featured card filled, others outline / band-pill).
 
@@ -480,15 +480,15 @@ Every page is composed from these shapes (via the section kit). A "new page" = t
     while the questions scroll beside it (service pages, use-case pages, /ai-starters).
 13. **Results** — `<Section eyebrow="Results" title={sectionHeadings.results}>` ("Results from
     client work.") → `<StatRow stats foot>`: Home (after the Use Cases strip) and the service
-    pages that have `results` (the first section after the hero band, `flush`). The foot names
-    the source of every number.
+    pages that have `results` (right after Pain points, before Use cases). The foot names the
+    source of every number.
 
 Page templates (`components/templates/`) fix the section order for service, use-case,
 resource-post and overview pages; copy comes from `content/`.
 
 Canonical page rhythm (see home): hero band → cream sections alternating `border-t` →
 featured band mid-page → cream sections → closing CTA band. Results come early: Home shows its
-Results by the fourth section, service pages right after the hero.
+Results by the fourth section, service pages right after Pain points.
 
 ---
 
@@ -561,14 +561,16 @@ One system, defined in `app/globals.css`:
   closing bands lose the parent-service link. Closing-band leads that named the Fit Check or a
   call now invite contact. New kit component `StatRow` (the stat grid `ProofSections` rendered,
   extracted; columns follow the count; optional foot) and vocabulary #13 Results. Service pages
-  open with Results (when the service has `results`) then Use cases, before Pain points; AI
-  Consulting lists three AI Automation use cases ("Where AI often fits first."), and /use-cases
-  groups cards by each use case's `parent`. Use cases take `proofFirst` (Law Firm SEO & GEO: its
-  results right after the hero). `LinkList` rows take an optional `description`. Home goes from
-  16 blocks to 12: Introduction, Core philosophy, both Interludes and "What Kivov helps you do"
-  are gone (the `Interlude` component stays, unused); Use Cases (with card lines), a Results row
-  and About Kim move up; How it works steps are one line each; the Fit Check band is one column
-  without its outcome list.
+  run hero · Pain points · Results (when the service has `results`) · Use cases · What's
+  included …; AI Consulting lists three AI Automation use cases ("Where AI often fits first."),
+  and /use-cases groups cards by each use case's `parent`. AI Consulting's "How to start" button
+  reads "See packages and prices". Use cases take `proofFirst` (Law Firm SEO & GEO: its results
+  right after the hero). `LinkList` rows take an optional `description`. Home goes from 16
+  blocks to 10: Introduction, Core philosophy, both Interludes, "What Kivov helps you do", the
+  AI Workflow Audit teaser and "Two ways to work together" are gone (the `Interlude` component
+  stays, unused); Use Cases (with card lines, in Home's own order), a Results row and About Kim
+  move up; How it works steps are one line each; the Fit Check band is one column without its
+  outcome list.
 - **2026-12-02** — /lead-response-test (free Lead Response Test request page), composed from the
   kit: `<Band hero="page">`, `<Section>` + `<LedgerList>` / `<StepRows>`, the request form on the
   card surface (`cardSurface`, as on /contact), split FAQ. `FaqList` items take an optional `body`

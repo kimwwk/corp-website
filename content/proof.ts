@@ -45,9 +45,9 @@ export const proof: Proof[] = [
     from: "Few enquiries",
     to: "More enquiries coming in",
     stats: [
-      { n: "+88%", label: "More clicks from Google" },
+      { n: "+88%", label: "Clicks from Google" },
       { n: "Top 3", label: "New page's main search, week one" },
-      { n: "+26%", label: "More times shown on Google" },
+      { n: "+26%", label: "Times shown on Google" },
     ],
     foot: "Google Search Console, November vs October 2026, searches for the services the firm offers.",
   },
