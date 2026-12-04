@@ -19,6 +19,7 @@ export {
 } from "@/components/sections/price-card";
 export { ProofSections } from "@/components/sections/proof-sections";
 export { Section } from "@/components/sections/section";
+export { StatRow } from "@/components/sections/stat-row";
 export { StatementRows, type StatementRow } from "@/components/sections/statement-rows";
 export { StepRows } from "@/components/sections/step-rows";
 export { TestimonialGrid, type Quote } from "@/components/sections/testimonial-grid";

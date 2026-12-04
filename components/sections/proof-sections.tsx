@@ -2,18 +2,19 @@ import { ArrowRight } from "lucide-react";
 
 import { CtaRow } from "@/components/sections/cta-row";
 import { Section } from "@/components/sections/section";
+import { StatRow } from "@/components/sections/stat-row";
 import { ShowcaseProducts } from "@/components/showcase-products";
 import { sectionHeadings } from "@/content/section-headings";
 import type { Proof } from "@/content/types";
-import { cn } from "@/lib/utils";
 
 /*
  * Proof — the labelled items from content/proof.ts (the former /showcase case
  * recipe). Each item is a cream Section: its label as the eyebrow (Client
  * build, Track record, Our product, Demo, Capability; never "Case Study"),
  * the title as h2, the body as a lead, then the optional before → after
- * delta, stat row, mono footnote and pull-line. "Our product" items render
- * together as one Section of ShowcaseProducts cards, under the shared h2
+ * delta, the stat row and mono footnote (`StatRow`, the same row the Results
+ * sections use) and pull-line. "Our product" items render together as one
+ * Section of ShowcaseProducts cards, under the shared h2
  * `sectionHeadings.ourProducts`.
  */
 const rowHeading =
@@ -44,33 +45,8 @@ function ProofSection({
           </span>
         </div>
       ) : null}
-      {item.stats?.length ? (
-        <div
-          className={cn(
-            "grid border-b border-border md:grid-cols-3",
-            !hasDelta && "mt-7 border-t",
-          )}
-        >
-          {item.stats.map((s, j) => (
-            <div
-              key={s.label + j}
-              className={cn(
-                "py-5",
-                j > 0 && "border-t border-border md:border-t-0 md:border-l md:pl-6",
-              )}
-            >
-              <p className="font-display text-[clamp(1.55rem,3.4vw,2.5rem)] leading-[1.06] font-black tracking-tight text-primary tabular-nums">
-                {s.n}
-              </p>
-              <p className="mt-2 font-mono text-xs font-medium tracking-[0.14em] text-caption uppercase">
-                {s.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-      {item.foot ? (
-        <p className="mt-4 font-mono text-xs font-medium text-caption">{item.foot}</p>
+      {item.stats?.length || item.foot ? (
+        <StatRow stats={item.stats ?? []} foot={item.foot} topRule={!hasDelta} />
       ) : null}
       {item.pullLine ? (
         <p className={`${rowHeading} mt-10 max-w-[30em]`}>{item.pullLine}</p>

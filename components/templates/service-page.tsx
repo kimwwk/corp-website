@@ -10,15 +10,11 @@ import {
   ProofSections,
   Section,
   StatementRows,
+  StatRow,
   StepRows,
   TestimonialGrid,
 } from "@/components/sections";
-import {
-  aiStartersCta,
-  bookCallCta,
-  leadCtas,
-  startsWithCall,
-} from "@/components/templates/ctas";
+import { aiStartersCta, bookCallCta, leadCtas } from "@/components/templates/ctas";
 import { RelatedReading } from "@/components/templates/related-reading";
 import { proofItems } from "@/content/proof";
 import { sectionHeadings } from "@/content/section-headings";
@@ -37,24 +33,22 @@ function offerPrice(card: OfferCard): { price?: number; unitText?: string } {
 }
 
 /*
- * Service page template (/services/<slug>/). Section order is fixed by the
- * site-structure decision's "Page layouts": hero band · Pain points ·
- * What's included · How it works · Use cases · Proof · Testimonial(s) · How
- * to start · Related reading · Questions · closing band. Sections with no
- * content (no use cases, proof, testimonials or posts for this service) are
- * left out. Related reading lists the resource posts whose `related` is this
- * service or one of its use cases.
+ * Service page template (/services/<slug>/). Section order (results and the
+ * specific problems first, 2026-12-04): hero band · Results · Use cases ·
+ * Pain points · What's included · How it works · Proof · Testimonial(s) ·
+ * How to start · Related reading · Questions · closing band. Sections with
+ * no content (no results, use cases, proof, testimonials or posts for this
+ * service) are left out; the first section after the hero band is `flush`.
+ * Related reading lists the resource posts whose `related` is this service
+ * or one of its use cases.
  *
  * Headings: every section is eyebrow → h2 (→ lead). The h2s come from
- * `service.headings`; Pain points' lead, Testimonial(s) and Related reading
- * use the shared strings in `content/section-headings.ts`. Questions is a
- * split section.
+ * `service.headings`; Results, Pain points' lead, Testimonial(s) and Related
+ * reading use the shared strings in `content/section-headings.ts`. Questions
+ * is a split section.
  *
  * CTAs: at most 2 per section (see ctas.ts).
- * - Hero and closing band: quote services (Website Management, App
- *   Development) show "Book a free call" alone; package services (AI
- *   Consulting, AI Automation) show "Free Fit Check" plus "Or book a free
- *   call".
+ * - Hero and closing band: "Contact us" plus "See all use cases".
  * - How to start keeps one CTA. Package services list their packages as
  *   plain row headings (no row links), then either the service's own price
  *   card's button (`howToStart.offer`: AI Automation's Build For You) or the
@@ -63,9 +57,8 @@ function offerPrice(card: OfferCard): { price?: number; unitText?: string } {
  */
 export function ServicePage({ service }: { service: Service }) {
   const src = service.slug;
-  const bookFirst = startsWithCall(service);
-  const hero = leadCtas(bookFirst, src, "hero", true);
-  const closing = leadCtas(bookFirst, src, "bottom_cta");
+  const hero = leadCtas(src, "hero", true);
+  const closing = leadCtas(src, "bottom_cta");
   const path = servicePath(service.slug);
   const cases = service.useCases.map(getUseCaseBySlug);
   const proof = proofItems(service.proof);
@@ -74,6 +67,9 @@ export function ServicePage({ service }: { service: Service }) {
   if (cases.length && !h.useCases) {
     throw new Error(`Service ${service.slug} lists use cases but has no headings.useCases`);
   }
+  const results = service.results;
+  /* The first section after the hero band drops its border-t. */
+  const first = results ? "results" : cases.length ? "useCases" : "painPoints";
   const start = service.howToStart;
   const offer = start.kind === "packages" ? start.offer : undefined;
   const faqsForLd = service.faqs
@@ -107,29 +103,21 @@ export function ServicePage({ service }: { service: Service }) {
         <CtaRow tone="band" primary={hero.primary} secondary={hero.secondary} />
       </Band>
 
-      {/* 2 — Pain points */}
-      <Section
-        flush
-        eyebrow="Pain points"
-        title={h.painPoints}
-        lead={sectionHeadings.painPointsLead}
-      >
-        <LedgerList items={service.problems} columns={2} className="mt-8" />
-      </Section>
+      {/* 2 — Results */}
+      {results ? (
+        <Section flush eyebrow="Results" title={sectionHeadings.results}>
+          <StatRow stats={results.stats} foot={results.foot} />
+        </Section>
+      ) : null}
 
-      {/* 3 — What's included */}
-      <Section staggered eyebrow="What’s included" title={h.included}>
-        <StatementRows rows={service.included} />
-      </Section>
-
-      {/* 4 — How it works */}
-      <Section staggered eyebrow="How it works" title={h.howItWorks}>
-        <StepRows steps={service.steps} />
-      </Section>
-
-      {/* 5 — Use cases */}
+      {/* 3 — Use cases */}
       {cases.length ? (
-        <Section staggered eyebrow="Use cases" title={h.useCases}>
+        <Section
+          staggered
+          flush={first === "useCases"}
+          eyebrow="Use cases"
+          title={h.useCases}
+        >
           <CardGrid
             columns={cases.length >= 4 ? 4 : cases.length === 3 ? 3 : 2}
             cards={cases.map((u) => ({
@@ -144,10 +132,30 @@ export function ServicePage({ service }: { service: Service }) {
         </Section>
       ) : null}
 
-      {/* 6 — Proof */}
+      {/* 4 — Pain points */}
+      <Section
+        flush={first === "painPoints"}
+        eyebrow="Pain points"
+        title={h.painPoints}
+        lead={sectionHeadings.painPointsLead}
+      >
+        <LedgerList items={service.problems} columns={2} className="mt-8" />
+      </Section>
+
+      {/* 5 — What's included */}
+      <Section staggered eyebrow="What’s included" title={h.included}>
+        <StatementRows rows={service.included} />
+      </Section>
+
+      {/* 6 — How it works */}
+      <Section staggered eyebrow="How it works" title={h.howItWorks}>
+        <StepRows steps={service.steps} />
+      </Section>
+
+      {/* 7 — Proof */}
       <ProofSections items={proof} sourcePage={src} />
 
-      {/* 7 — Testimonial(s) */}
+      {/* 8 — Testimonial(s) */}
       {quotes.length ? (
         <Section
           staggered
@@ -158,7 +166,7 @@ export function ServicePage({ service }: { service: Service }) {
         </Section>
       ) : null}
 
-      {/* 8 — How to start */}
+      {/* 9 — How to start */}
       <Section
         staggered
         eyebrow="How to start"
@@ -187,7 +195,7 @@ export function ServicePage({ service }: { service: Service }) {
         )}
       </Section>
 
-      {/* 8b — Related reading (posts that point at this service or its use cases) */}
+      {/* 10 — Related reading (posts that point at this service or its use cases) */}
       <RelatedReading
         pages={[
           { kind: "service", slug: service.slug },
@@ -196,14 +204,14 @@ export function ServicePage({ service }: { service: Service }) {
         sourcePage={src}
       />
 
-      {/* 9 — Questions */}
+      {/* 11 — Questions */}
       {service.faqs.length ? (
         <Section staggered layout="split" eyebrow="FAQ" title={h.questions}>
           <FaqList split faqs={service.faqs} />
         </Section>
       ) : null}
 
-      {/* 10 — Closing band */}
+      {/* 12 — Closing band */}
       <Band eyebrow="Next step" title={service.closing.title} depth="top-left">
         {service.closing.lead ? (
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">

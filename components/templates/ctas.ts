@@ -1,5 +1,4 @@
 import type { Cta } from "@/components/sections";
-import type { Service } from "@/content/types";
 
 /*
  * The CTAs the page templates repeat. `source_page` is the page slug (resource
@@ -7,43 +6,39 @@ import type { Service } from "@/content/types";
  * apart.
  *
  * At most 2 CTAs per section, the second only when it is relevant to this
- * page's reader (look and feel round 1). Which CTA leads the hero and closing
- * band:
- * - Pages where work starts with a call and a quote show "Book a free call"
- *   alone: a service whose `howToStart.kind` is "quote" (Website Management,
- *   App Development), the use cases under it, and the posts whose related
- *   page is or belongs to it. The fit check is an AI questionnaire, so it
- *   is not offered to a website or app buyer.
- * - Every other page leads with "Free Fit Check" and offers "Or book a free
- *   call" as a text link, so a reader who wants to talk always has a way to.
+ * page's reader. Hero and closing bands (Kim, 2026-12-04): every page leads
+ * with "Contact us" and offers "See all use cases" as a text link
+ * (`leadCtas`). The /use-cases overview shows "Contact us" alone, since the
+ * link would point at the page itself.
+ *
+ * Sections about one offer keep their own CTA: service "How to start" shows
+ * "Book a free call" (Website Management, App Development) or "See AI
+ * Starters" (AI Consulting).
  */
-export function startsWithCall(service: Service): boolean {
-  return service.howToStart.kind === "quote";
-}
 
-/** The hero or closing-band CTAs: one primary pill, plus the call as a text
-    link on fit-check-led pages. */
+/** The hero or closing-band CTAs: "Contact us" as the pill, "See all use
+    cases" as the text link. */
 export function leadCtas(
-  bookFirst: boolean,
   sourcePage: string,
   ctaLocation: string,
   arrow = false,
 ): { primary: Cta; secondary: Cta[] } {
-  return bookFirst
-    ? { primary: bookCallCta(sourcePage, ctaLocation, arrow), secondary: [] }
-    : {
-        primary: fitCheckCta(sourcePage, ctaLocation, arrow),
-        secondary: [bookCallLinkCta(sourcePage, ctaLocation)],
-      };
-}
-
-export function fitCheckCta(sourcePage: string, ctaLocation: string, arrow = false): Cta {
   return {
-    label: "Free Fit Check",
-    arrow,
-    href: "/fit-check",
-    event: "fit_check_cta_clicked",
-    eventProps: { source_page: sourcePage, cta_location: ctaLocation },
+    primary: {
+      label: "Contact us",
+      arrow,
+      href: "/contact",
+      event: "contact_cta_clicked",
+      eventProps: { source_page: sourcePage, cta_location: ctaLocation },
+    },
+    secondary: [
+      {
+        label: "See all use cases",
+        href: "/use-cases",
+        event: "use_cases_cta_clicked",
+        eventProps: { source_page: sourcePage, cta_location: ctaLocation },
+      },
+    ],
   };
 }
 
@@ -57,25 +52,15 @@ export function aiStartersCta(sourcePage: string, ctaLocation: string): Cta {
   };
 }
 
-/* The call as a secondary text link, on pages that lead with the fit check. */
-export function bookCallLinkCta(sourcePage: string, ctaLocation: string): Cta {
-  return {
-    label: "Or book a free call",
-    href: "/book",
-    event: "booking_cta_clicked",
-    eventProps: { source_page: sourcePage, cta_location: ctaLocation },
-  };
-}
-
 /*
- * "Book a free call": the primary button on pages where work starts with a
- * call and a quote (see `startsWithCall`), and their "How to start". Same
- * event as every other /book link on the site.
+ * "Book a free call": the one "How to start" CTA on services where work
+ * starts with a call and a quote (`howToStart.kind` "quote": Website
+ * Management, App Development). Same event as every other /book link on the
+ * site.
  */
-export function bookCallCta(sourcePage: string, ctaLocation: string, arrow = false): Cta {
+export function bookCallCta(sourcePage: string, ctaLocation: string): Cta {
   return {
     label: "Book a free call",
-    arrow,
     href: "/book",
     event: "booking_cta_clicked",
     eventProps: { source_page: sourcePage, cta_location: ctaLocation },

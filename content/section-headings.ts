@@ -18,6 +18,8 @@ export const sectionHeadings = {
   /** Resource posts. */
   postRelated: "Want this done for your business?",
   postLinkedIn: "Join the conversation on LinkedIn.",
+  /** "Results" stat rows: Home and the service pages that have results. */
+  results: "Results from client work.",
   /** Proof: the "Our product" group (App Development). */
   ourProducts: "Products we have built.",
 };

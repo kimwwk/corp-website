@@ -170,12 +170,18 @@ export type Service = {
     howToStart: string;
     questions: string;
   };
+  /** "Results": a stat row (1–3 stats) and its source footnote, rendered as
+      the first section after the hero band. None: no Results section. */
+  results?: { stats: { n: string; label: string }[]; foot: string };
   /** "Pain points": 4–6 problems this service fixes. */
   problems: string[];
   /** "What's included": one row each. */
   included: { title: string; body: string }[];
   /** "How it works": 4 steps. */
   steps: { title: string; body: string }[];
+  /** "Use cases": the cards, in order. A use case belongs to one service
+      (`UseCase.parent`, which groups it on /use-cases) but may be listed on
+      other service pages too (AI Consulting lists AI Automation's). */
   useCases: UseCaseSlug[];
   proof: ProofId[];
   /** "How to start": packages (one line each, the package name a plain row heading) or a
@@ -220,6 +226,9 @@ export type UseCase = {
   /** One extra section after "How we set it up", e.g. WordPress website design. */
   extraSection?: { eyebrow: string; title: string; body: string[] };
   proof: ProofId[];
+  /** Render the proof right after the hero band (results first) instead of
+      after "Tool or done for you?". */
+  proofFirst?: boolean;
   /** "Works with": the tools it connects to. */
   worksWith: string[];
   /** Up to 5. */

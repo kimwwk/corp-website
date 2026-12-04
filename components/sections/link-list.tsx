@@ -6,10 +6,13 @@ import { cn } from "@/lib/utils";
  * Link list — the ledger list's linked twin: hairline rows, each one a
  * tracked link spread over 1–3 columns. The Home "Use Cases" strip. Each
  * name shows the link cue at rest (link-cue.tsx: linkGreen underline plus a
- * primary arrow), since touch has no hover. Rows are ≥44px tall for touch.
+ * primary arrow), since touch has no hover. An optional `description` sits
+ * under the name in body size and `text-muted-foreground`, inside the same
+ * link (Home: each use case's card line). Rows are ≥44px tall for touch.
  */
 export type ListLink = {
   label: React.ReactNode;
+  description?: React.ReactNode;
   href: string;
   event: string;
   eventProps?: Record<string, unknown>;
@@ -44,10 +47,17 @@ export function LinkList({
             href={link.href}
             event={link.event}
             eventProps={link.eventProps}
-            className="group flex min-h-11 items-center gap-2 rounded-sm py-4 font-semibold text-foreground"
+            className="group flex min-h-11 flex-col justify-center rounded-sm py-4"
           >
-            <span className={linkCueLabel}>{link.label}</span>
-            <LinkCueArrow />
+            <span className="flex items-center gap-2 font-semibold text-foreground">
+              <span className={linkCueLabel}>{link.label}</span>
+              <LinkCueArrow />
+            </span>
+            {link.description ? (
+              <span className="mt-2 leading-relaxed text-muted-foreground">
+                {link.description}
+              </span>
+            ) : null}
           </TrackedLink>
         </li>
       ))}

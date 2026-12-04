@@ -9,7 +9,7 @@ export const overviews: Record<"services" | "useCases" | "resources", Overview> 
     h1: "What we do.",
     lead: "4 services, each starting with how your business works today.",
     cardsLabel: "Our services",
-    closing: { title: "Not sure where to start?", lead: "The free fit check takes 3 minutes and gives you one practical place to begin." },
+    closing: { title: "Not sure where to start?", lead: "Tell us what is taking up your time, and we will point to one practical place to begin." },
   },
   useCases: {
     title: "Use Cases: AI Automation and Website Work | Kivov Digital",
@@ -21,7 +21,7 @@ export const overviews: Record<"services" | "useCases" | "resources", Overview> 
       "website-management": "Get found, and keep the site working.",
       "ai-automation": "Let AI take on the repetitive work.",
     },
-    closing: { title: "Have a different problem in mind?", lead: "Take the free fit check. It covers lead follow-up, scheduling, data entry, invoices, reporting and more." },
+    closing: { title: "Have a different problem in mind?", lead: "Tell us about it. We also help with lead follow-up, scheduling, data entry, reporting and more." },
   },
   resources: {
     title: "Resources: Answers for Small Business Owners | Kivov Digital",
@@ -30,6 +30,6 @@ export const overviews: Record<"services" | "useCases" | "resources", Overview> 
     h1: "Answers to the questions owners ask.",
     lead: "Each post answers one question, with what we found in real work.",
     cardsLabel: "Posts",
-    closing: { title: "Have a question about your own business?", lead: "The free fit check takes 3 minutes and gives you one practical place to begin." },
+    closing: { title: "Have a question about your own business?", lead: "Send us your question and we will answer it for your business." },
   },
 };

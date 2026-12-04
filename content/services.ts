@@ -31,8 +31,16 @@ export const services: Service[] = [
       painPoints: "You have the tools. The work still gets stuck.",
       included: "A clear plan for where AI fits.",
       howItWorks: "From one process to a practical plan.",
+      useCases: "Where AI often fits first.",
       howToStart: "Three ways to start.",
       questions: "Common questions about AI consulting.",
+    },
+    results: {
+      stats: [
+        { n: "89%", label: "Less time on follow-up emails" },
+        { n: "92%", label: "Less time typing in invoices" },
+      ],
+      foot: "Worked examples from client builds for a Toronto mortgage team and a $10M+ revenue company.",
     },
     problems: [
       "You know AI could help, but you are not sure where it belongs.",
@@ -80,7 +88,7 @@ export const services: Service[] = [
         body: "Clear next steps, in order, so you know what to do first.",
       },
     ],
-    useCases: [],
+    useCases: ["invoice-automation", "ai-receptionist", "ai-follow-up-emails"],
     proof: [],
     howToStart: {
       kind: "packages",
@@ -118,7 +126,7 @@ export const services: Service[] = [
     ],
     closing: {
       title: "Start with one workflow.",
-      lead: "The free fit check takes 3 minutes and gives you one practical place to begin.",
+      lead: "Tell us about one process that takes too much time, and we will show you where AI fits.",
     },
   },
   {
@@ -140,6 +148,14 @@ export const services: Service[] = [
       useCases: "Specific website problems we solve.",
       howToStart: "Get a quote for your site.",
       questions: "Common questions about website management.",
+    },
+    results: {
+      stats: [
+        { n: "+88%", label: "More clicks from Google" },
+        { n: "Top 3", label: "New page's main search, week one" },
+        { n: "+26%", label: "More times shown on Google" },
+      ],
+      foot: "A law firm client, Google Search Console, November vs October 2026, searches for the services the firm offers.",
     },
     problems: [
       "Messages from the contact form stop arriving, and no one notices.",
@@ -221,7 +237,7 @@ export const services: Service[] = [
     ],
     closing: {
       title: "Let's look at your site together.",
-      lead: "Book a free call and we will walk through your site together.",
+      lead: "Get in touch and we will walk through your site together.",
     },
   },
   {
@@ -247,6 +263,13 @@ export const services: Service[] = [
       useCases: "Specific workflows we automate.",
       howToStart: "Start small, then have it built.",
       questions: "Common questions about AI automation.",
+    },
+    results: {
+      stats: [
+        { n: "89%", label: "Less time on follow-up emails" },
+        { n: "92%", label: "Less time typing in invoices" },
+      ],
+      foot: "Worked examples from client builds for a Toronto mortgage team and a $10M+ revenue company.",
     },
     problems: [
       "You are copying the same information between platforms.",
@@ -373,7 +396,7 @@ export const services: Service[] = [
     ],
     closing: {
       title: "Pick one workflow to start.",
-      lead: "The free fit check shows you where your work gets stuck.",
+      lead: "Tell us what your team keeps repeating, and we will show you what can run on its own.",
     },
   },
   {
@@ -470,7 +493,7 @@ export const services: Service[] = [
     ],
     closing: {
       title: "Have an idea for an app?",
-      lead: "Book a free call and tell us about your idea.",
+      lead: "Tell us about your idea.",
     },
   },
 ];

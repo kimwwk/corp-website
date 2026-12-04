@@ -7,7 +7,7 @@ import {
   Section,
   type LinkCard,
 } from "@/components/sections";
-import { fitCheckCta } from "@/components/templates/ctas";
+import { leadCtas } from "@/components/templates/ctas";
 import type { Overview } from "@/content/types";
 import { breadcrumbs } from "@/lib/seo";
 
@@ -20,6 +20,9 @@ import { breadcrumbs } from "@/lib/seo";
  * - /services and /resources pass a single group with no `title`: its cards
  *   follow the page header directly (no border, no visible header), and its
  *   `label` is an sr-only h2, so the outline stays H1 → H2 → H3.
+ *
+ * Closing band CTAs: "Contact us" plus "See all use cases" (see ctas.ts),
+ * minus any link to the page itself, so /use-cases shows "Contact us" alone.
  */
 export type CardGroup = { label: string; title?: string; cards: LinkCard[] };
 
@@ -38,6 +41,7 @@ export function OverviewPage({
   sourcePage: string;
   groups: CardGroup[];
 }) {
+  const closing = leadCtas(sourcePage, "bottom_cta");
   return (
     <>
       <JsonLd graph={[breadcrumbs(path, overview.eyebrow)]} />
@@ -73,7 +77,8 @@ export function OverviewPage({
         <CtaRow
           tone="band"
           className="mt-10"
-          primary={fitCheckCta(sourcePage, "bottom_cta")}
+          primary={closing.primary}
+          secondary={closing.secondary.filter((cta) => cta.href !== path)}
         />
       </Band>
     </>

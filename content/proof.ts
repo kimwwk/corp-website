@@ -40,8 +40,16 @@ export const proof: Proof[] = [
   {
     id: "law-firm-work",
     label: "Client build",
-    title: "Law firm work: website, SEO and AI search",
+    title: "Results for a law firm client.",
     body: "For a law firm client, we fixed the contact forms and their emails, made every phone number tappable and tracked, set up Search Console and Bing, rewrote the Google Business Profile description, put the firm's Google reviews on its homepage, and we publish its posts with the lawyer's wording unchanged.",
+    from: "Few enquiries",
+    to: "More enquiries coming in",
+    stats: [
+      { n: "+88%", label: "More clicks from Google" },
+      { n: "Top 3", label: "New page's main search, week one" },
+      { n: "+26%", label: "More times shown on Google" },
+    ],
+    foot: "Google Search Console, November vs October 2026, searches for the services the firm offers.",
   },
   {
     id: "conversational-ai",
