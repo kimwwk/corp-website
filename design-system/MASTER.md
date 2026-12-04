@@ -243,7 +243,7 @@ New sections are **composed from these**, never re-typed from the recipes above:
   cells (`border-t` on mobile, `md:border-l md:pl-6` from `md`), the row ruled top and bottom.
   A funnel reads left to right (seen → visits → enquiries).
   Stacked on mobile; from `md` one column per stat (`md:grid-cols-2` for 2, `md:grid-cols-3` for
-  3, `md:grid-cols-4` for 4; it throws past 4). Optional `foot`: the mono footnote (`mt-4 font-mono text-xs font-medium
+  3; it throws past 3). Optional `foot`: the mono footnote (`mt-4 font-mono text-xs font-medium
   text-caption`) under the row. `topRule={false}` drops its top margin and hairline when a bordered
   row sits right above (the proof delta). Used by `ProofSections` and the "Results" sections
   (vocabulary #13)

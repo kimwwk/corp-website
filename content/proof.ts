@@ -8,7 +8,7 @@ import type { Proof, ProofId } from "@/content/types";
  * item is new and never names the client.
  */
 /* The law firm's results: the `law-firm-work` item and Website Management's
-   Results section show the same three stats and footnote. */
+   Results section show the same three stats. */
 export const lawFirmStats: NonNullable<Proof["stats"]> = [
   {
     n: "+26%",
@@ -25,15 +25,7 @@ export const lawFirmStats: NonNullable<Proof["stats"]> = [
     label: "Google clicks from legal searches",
     note: "More people visit the website: more potential clients coming in.",
   },
-  {
-    n: "+41%",
-    label: "Visits from AI assistants like ChatGPT",
-    note: "More people reach the website from ChatGPT.",
-  },
 ];
-
-export const lawFirmFoot =
-  'Google Search Console and Google Analytics, Canada, the month to late November 2026 vs the month before. Legal searches are searches for legal services, such as "real estate lawyer".';
 
 export const proof: Proof[] = [
   {
@@ -71,7 +63,6 @@ export const proof: Proof[] = [
     title: "Results for a Canadian real estate and family law firm.",
     body: "We set up tracking, so the firm knows where each enquiry comes from. We also fix technical issues, check that every call and form reaches the firm, and manage its Google Business Profile, content and website.",
     stats: lawFirmStats,
-    foot: lawFirmFoot,
     pullLine: "The firm now gets more enquiries than before.",
   },
   {

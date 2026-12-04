@@ -1,4 +1,4 @@
-import { lawFirmFoot, lawFirmStats } from "@/content/proof";
+import { lawFirmStats } from "@/content/proof";
 import type { Service, ServiceSlug } from "@/content/types";
 
 /*
@@ -139,7 +139,6 @@ export const services: Service[] = [
     },
     results: {
       stats: lawFirmStats,
-      foot: lawFirmFoot,
     },
     problems: [
       "Messages from the contact form stop arriving, and no one notices.",
