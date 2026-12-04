@@ -14,7 +14,7 @@ export const sectionHeadings = {
   toolOrDone: "Sometimes a tool is enough. Here is how to tell.",
   worksWith: "The tools it works with.",
   /** Service and use-case pages. */
-  relatedReading: "Related questions, answered.",
+  relatedReading: "Read more on this topic.",
   /** Resource posts. */
   postRelated: "Want this done for your business?",
   postLinkedIn: "Join the conversation on LinkedIn.",

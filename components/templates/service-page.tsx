@@ -11,7 +11,6 @@ import {
   Section,
   StatementRows,
   StatRow,
-  StepRows,
   TestimonialGrid,
 } from "@/components/sections";
 import { aiStartersCta, bookCallCta, leadCtas } from "@/components/templates/ctas";
@@ -35,8 +34,8 @@ function offerPrice(card: OfferCard): { price?: number; unitText?: string } {
 /*
  * Service page template (/services/<slug>/). Section order (results and the
  * specific problems early, 2026-12-04): hero band · Pain points · Results ·
- * Use cases · What's included · How it works · Proof · Testimonial(s) · How
- * to start · Related reading · Questions · closing band. Pain points follows
+ * Use cases · What's included · Proof · Testimonial(s) · How to start ·
+ * Related reading · Questions · closing band. Pain points follows
  * the hero band, so it is `flush`. Sections with no content (no results, use
  * cases, proof, testimonials or posts for this service) are left out.
  * Related reading lists the resource posts whose `related` is this service
@@ -140,15 +139,10 @@ export function ServicePage({ service }: { service: Service }) {
         <StatementRows rows={service.included} />
       </Section>
 
-      {/* 6 — How it works */}
-      <Section staggered eyebrow="How it works" title={h.howItWorks}>
-        <StepRows steps={service.steps} />
-      </Section>
-
-      {/* 7 — Proof */}
+      {/* 6 — Proof */}
       <ProofSections items={proof} sourcePage={src} />
 
-      {/* 8 — Testimonial(s) */}
+      {/* 7 — Testimonial(s) */}
       {quotes.length ? (
         <Section
           staggered
@@ -159,7 +153,7 @@ export function ServicePage({ service }: { service: Service }) {
         </Section>
       ) : null}
 
-      {/* 9 — How to start */}
+      {/* 8 — How to start */}
       <Section
         staggered
         eyebrow="How to start"
@@ -188,7 +182,7 @@ export function ServicePage({ service }: { service: Service }) {
         )}
       </Section>
 
-      {/* 10 — Related reading (posts that point at this service or its use cases) */}
+      {/* 9 — Related reading (posts that point at this service or its use cases) */}
       <RelatedReading
         pages={[
           { kind: "service", slug: service.slug },
@@ -197,14 +191,14 @@ export function ServicePage({ service }: { service: Service }) {
         sourcePage={src}
       />
 
-      {/* 11 — Questions */}
+      {/* 10 — Questions */}
       {service.faqs.length ? (
         <Section staggered layout="split" eyebrow="FAQ" title={h.questions}>
           <FaqList split faqs={service.faqs} />
         </Section>
       ) : null}
 
-      {/* 12 — Closing band */}
+      {/* 11 — Closing band */}
       <Band eyebrow="Next step" title={service.closing.title} depth="top-left">
         {service.closing.lead ? (
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">

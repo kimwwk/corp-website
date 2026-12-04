@@ -1,3 +1,4 @@
+import { lawFirmFoot, lawFirmStats } from "@/content/proof";
 import type { Service, ServiceSlug } from "@/content/types";
 
 /*
@@ -30,17 +31,23 @@ export const services: Service[] = [
     headings: {
       painPoints: "You have the tools. The work still gets stuck.",
       included: "A clear plan for where AI fits.",
-      howItWorks: "From one process to a practical plan.",
       useCases: "Where AI often fits first.",
       howToStart: "Three ways to start.",
       questions: "Common questions about AI consulting.",
     },
     results: {
       stats: [
-        { n: "89%", label: "Less time on follow-up emails" },
-        { n: "92%", label: "Less time typing in invoices" },
+        {
+          n: "89%",
+          label: "Less time on follow-up emails",
+          note: "A Toronto mortgage team: 15 to 30 minutes each, now a 2-minute review.",
+        },
+        {
+          n: "92%",
+          label: "Less time typing in invoices",
+          note: "A $10M+ revenue company: 1 hour a day, now 5 minutes.",
+        },
       ],
-      foot: "From client builds: follow-up emails for a Toronto mortgage team went from 15 to 30 minutes each to a 2-minute review, and vendor invoices for a $10M+ revenue company from 1 hour a day to 5 minutes.",
     },
     problems: [
       "You know AI could help, but you are not sure where it belongs.",
@@ -68,24 +75,6 @@ export const services: Service[] = [
       {
         title: "Building alongside your team",
         body: "When your team wants to build it themselves, we build AI assistants and automations alongside them, every 2 weeks.",
-      },
-    ],
-    steps: [
-      {
-        title: "Show us how the work happens",
-        body: "Walk us through one process. No technical knowledge needed.",
-      },
-      {
-        title: "We find the friction",
-        body: "Where time, information or decisions get stuck.",
-      },
-      {
-        title: "We determine what fits",
-        body: "Sometimes it is a tool you already pay for. Sometimes it is an automation or an AI agent.",
-      },
-      {
-        title: "You receive a practical plan",
-        body: "Clear next steps, in order, so you know what to do first.",
       },
     ],
     useCases: ["invoice-automation", "ai-receptionist", "ai-follow-up-emails"],
@@ -144,18 +133,13 @@ export const services: Service[] = [
     headings: {
       painPoints: "Your site looks fine. The parts behind it need looking after.",
       included: "Your site and listings, managed every month.",
-      howItWorks: "From a first look to monthly care.",
       useCases: "Specific website problems we solve.",
       howToStart: "Get a quote for your site.",
       questions: "Common questions about website management.",
     },
     results: {
-      stats: [
-        { n: "+88%", label: "Clicks from Google" },
-        { n: "Top 3", label: "New page's main search, week one" },
-        { n: "+26%", label: "Times shown on Google" },
-      ],
-      foot: "A law firm client, Google Search Console, November vs October 2026, searches for the services the firm offers.",
+      stats: lawFirmStats,
+      foot: lawFirmFoot,
     },
     problems: [
       "Messages from the contact form stop arriving, and no one notices.",
@@ -192,24 +176,6 @@ export const services: Service[] = [
       {
         title: "Ready for AI search",
         body: "Your site set up so Google and AI assistants can read who you are and what you do.",
-      },
-    ],
-    steps: [
-      {
-        title: "Show us the site",
-        body: "Share access and tell us what the site should be doing for your business.",
-      },
-      {
-        title: "We find the friction",
-        body: "Forms, tracking, search listings, slow updates: where enquiries get stuck.",
-      },
-      {
-        title: "We decide what fits",
-        body: "Fix what is there, add what is missing, or plan a redesign when the site has outgrown itself.",
-      },
-      {
-        title: "We manage it",
-        body: "Ongoing changes every month, so the site stays current.",
       },
     ],
     useCases: ["wordpress-support", "law-firm-seo"],
@@ -259,17 +225,23 @@ export const services: Service[] = [
     headings: {
       painPoints: "Your team is doing work a system could do.",
       included: "One workflow, built and handed over.",
-      howItWorks: "From your workflow to a working automation.",
       useCases: "Specific workflows we automate.",
       howToStart: "Start small, then have it built.",
       questions: "Common questions about AI automation.",
     },
     results: {
       stats: [
-        { n: "89%", label: "Less time on follow-up emails" },
-        { n: "92%", label: "Less time typing in invoices" },
+        {
+          n: "89%",
+          label: "Less time on follow-up emails",
+          note: "A Toronto mortgage team: 15 to 30 minutes each, now a 2-minute review.",
+        },
+        {
+          n: "92%",
+          label: "Less time typing in invoices",
+          note: "A $10M+ revenue company: 1 hour a day, now 5 minutes.",
+        },
       ],
-      foot: "From client builds: follow-up emails for a Toronto mortgage team went from 15 to 30 minutes each to a 2-minute review, and vendor invoices for a $10M+ revenue company from 1 hour a day to 5 minutes.",
     },
     problems: [
       "You are copying the same information between platforms.",
@@ -293,24 +265,6 @@ export const services: Service[] = [
       {
         title: "30 days of stabilization",
         body: "After launch we watch it run and fix what comes up.",
-      },
-    ],
-    steps: [
-      {
-        title: "Show us the work",
-        body: "Share your screen and walk us through the process as it runs today.",
-      },
-      {
-        title: "We find the friction",
-        body: "The steps that repeat, wait, or get typed twice.",
-      },
-      {
-        title: "We decide what fits",
-        body: "Reconfigure a tool you have, connect 2 systems, add an automation or build an AI agent.",
-      },
-      {
-        title: "We build and hand it over",
-        body: "Tested, documented and handed to your team, with 30 days of stabilization.",
       },
     ],
     useCases: [
@@ -422,7 +376,6 @@ export const services: Service[] = [
     headings: {
       painPoints: "You need someone technical on your side.",
       included: "From first idea to a working app.",
-      howItWorks: "Discovery first, then we build.",
       howToStart: "Get a quote for your app.",
       questions: "Common questions about app development.",
     },
@@ -448,24 +401,6 @@ export const services: Service[] = [
       {
         title: "Fixes to the app you have",
         body: "Bugs, payment flows and UX improvements, shipped to your live app.",
-      },
-    ],
-    steps: [
-      {
-        title: "Show us the idea",
-        body: "Who uses it, what they need to do, and what exists today.",
-      },
-      {
-        title: "Discovery session",
-        body: "We agree on the screens and the first version together.",
-      },
-      {
-        title: "We decide what fits",
-        body: "Sometimes an existing tool already fits. Sometimes a custom app is the right investment.",
-      },
-      {
-        title: "We build",
-        body: "Rapid app development with AI, with a working version early so you can try it.",
       },
     ],
     useCases: [],

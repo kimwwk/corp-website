@@ -7,6 +7,29 @@ import type { Proof, ProofId } from "@/content/types";
  * shows. The "Coaching cards" track-record item was dropped. The law firm
  * item is new and never names the client.
  */
+/* The law firm's results: the `law-firm-work` item and Website Management's
+   Results section show the same three stats and footnote. */
+export const lawFirmStats: NonNullable<Proof["stats"]> = [
+  {
+    n: "+88%",
+    label: "Clicks from people looking for a lawyer",
+    note: "The 4 weeks to November 30, 2026 vs the 4 weeks before.",
+  },
+  {
+    n: "+26%",
+    label: "Times shown to people looking for a lawyer",
+    note: "Same 4 weeks.",
+  },
+  {
+    n: "Top 3",
+    label: "New page, first week",
+    note: "A page the firm added on November 24, on its main search.",
+  },
+];
+
+export const lawFirmFoot =
+  "Google Search Console data for a real estate and family law firm, counting searches for a type of lawyer rather than the firm's name.";
+
 export const proof: Proof[] = [
   {
     id: "executive-assistant",
@@ -40,16 +63,10 @@ export const proof: Proof[] = [
   {
     id: "law-firm-work",
     label: "Client build",
-    title: "Results for a law firm client.",
-    body: "For a law firm client, we fixed the contact forms and their emails, made every phone number tappable and tracked, set up Search Console and Bing, rewrote the Google Business Profile description, put the firm's Google reviews on its homepage, and we publish its posts with the lawyer's wording unchanged.",
-    from: "Few enquiries",
-    to: "More enquiries coming in",
-    stats: [
-      { n: "+88%", label: "Clicks from Google" },
-      { n: "Top 3", label: "New page's main search, week one" },
-      { n: "+26%", label: "Times shown on Google" },
-    ],
-    foot: "Google Search Console, November vs October 2026, searches for the services the firm offers.",
+    title: "Results for a real estate and family law firm.",
+    body: "The firm now gets more enquiries than before. For a law firm client, we fixed the contact forms and their emails, made every phone number tappable and tracked, set up Search Console and Bing, rewrote the Google Business Profile description, put the firm's Google reviews on its homepage, and we publish its posts with the lawyer's wording unchanged.",
+    stats: lawFirmStats,
+    foot: lawFirmFoot,
   },
   {
     id: "conversational-ai",

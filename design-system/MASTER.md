@@ -237,7 +237,9 @@ New sections are **composed from these**, never re-typed from the recipes above:
   plain row headings (service "How to start" package names included), never links
 - **`StepRows`** — the huge-numeral "How it works" ladder
 - **`StatRow`** — the one stat grid on the site: each cell a big numeral (`text-[clamp(1.55rem,3.4vw,2.5rem)]
-  font-black text-primary tabular-nums`) over a mono uppercase caption label, hairlines between
+  font-black text-primary tabular-nums`) over a mono uppercase caption label, then an optional
+  `note` (one short sentence: whose result, over what time) in body text (`mt-2 text-base
+  leading-relaxed text-muted-foreground`, normal case), hairlines between
   cells (`border-t` on mobile, `md:border-l md:pl-6` from `md`), the row ruled top and bottom.
   Stacked on mobile; from `md` one column per stat (`md:grid-cols-2` for 2, `md:grid-cols-3` for
   3; it throws past 3). Optional `foot`: the mono footnote (`mt-4 font-mono text-xs font-medium
@@ -261,9 +263,10 @@ New sections are **composed from these**, never re-typed from the recipes above:
   "Related reading" post) lines up with the text above it instead of reading as half of a
   two-column grid. The whole card is its one tracked CTA; no filled-primary inside
 - **`LinkList`** — the ledger list's linked twin: hairline rows of tracked links, each name in
-  the link cue (underline + arrow, visible at rest), 1–3 columns, ≥44px rows (Home "Use Cases"
-  strip). A row's optional `description` sits under the name in body size, `text-muted-foreground`,
-  inside the same link (Home: each use case's card line)
+  the link cue (underline + arrow, visible at rest), 1–3 columns, ≥44px rows (Home's Services
+  list, 2 columns, and Use Cases list). A row's optional `description` sits under the name in
+  body size, `text-muted-foreground`, inside the same link (Home: each service's and use case's
+  card line)
 - **`TestimonialGrid`** — vocabulary #8, the multi-quote sibling of the pull-quote; cells align
   to the top (`items-start`), so each name follows its own quote
 - **`ProofSections`** — vocabulary #9: labelled proof items from `content/proof.ts`; `flushFirst`
@@ -462,13 +465,14 @@ Every page is composed from these shapes (via the section kit). A "new page" = t
    pull-line. "Our product" items group into one
    Section of `ShowcaseProducts` cards (product names `h3` under the shared h2).
 10. **Link cards / link list** — `<CardGrid>` for pages with a line each (services, use cases,
-    posts), `<LinkList>` for a bare strip of names. Every card section has a heading. The
+    posts), `<LinkList>` for hairline rows of names, each optionally with its line (Home's
+    Services and Use Cases lists). Every card section has a heading. The
     overview pages with one card group (/services, /resources) set the cards straight under the
     page header (`flush`, no top padding, no visible header) with an `sr-only` h2
     (`Overview.cardsLabel`); /use-cases gives each group its service name as the eyebrow and an
     h2 from `Overview.groupTitles`. Service and use-case pages carry a "Related reading" section
-    (`RelatedReading` in `components/templates/`: standard section, eyebrow + h2 "Related
-    questions, answered.", `<CardGrid>` of post name + cardLine) just before the FAQ, listing
+    (`RelatedReading` in `components/templates/`: standard section, eyebrow + h2 "Read more on
+    this topic.", `<CardGrid>` of post name + cardLine) just before the FAQ, listing
     the posts whose `related` is that page (a service page also lists the posts whose `related`
     is one of its use cases, each post once); no post, no section.
 11. **Short answer panel** — a resource post's answer up front: a `rounded-2xl bg-secondary p-7
@@ -479,9 +483,9 @@ Every page is composed from these shapes (via the section kit). A "new page" = t
     title=… lead=…>` → `<FaqList split>`. The header sticks in the left five columns on `lg`
     while the questions scroll beside it (service pages, use-case pages, /ai-starters).
 13. **Results** — `<Section eyebrow="Results" title={sectionHeadings.results}>` ("Results from
-    client work.") → `<StatRow stats foot>`: Home (after the Use Cases strip) and the service
-    pages that have `results` (right after Pain points, before Use cases). The foot names the
-    source of every number.
+    client work.") → `<StatRow stats foot>`: Home (after the Use Cases list) and the service
+    pages that have `results` (right after Pain points, before Use cases). Each stat's `note`
+    says whose result it is and over what time; the optional foot names the data source.
 
 Page templates (`components/templates/`) fix the section order for service, use-case,
 resource-post and overview pages; copy comes from `content/`.
@@ -560,17 +564,20 @@ One system, defined in `app/globals.css`:
   call-led split is gone, with `fitCheckCta`, `bookCallLinkCta` and `startsWithCall`. Use-case
   closing bands lose the parent-service link. Closing-band leads that named the Fit Check or a
   call now invite contact. New kit component `StatRow` (the stat grid `ProofSections` rendered,
-  extracted; columns follow the count; optional foot) and vocabulary #13 Results. Service pages
-  run hero · Pain points · Results (when the service has `results`) · Use cases · What's
-  included …; AI Consulting lists three AI Automation use cases ("Where AI often fits first."),
+  extracted; columns follow the count; an optional one-sentence `note` per stat; optional foot)
+  and vocabulary #13 Results. Service pages run hero · Pain points · Results (when the service
+  has `results`) · Use cases · What's included · Proof …; their "How it works" section is gone
+  (with `Service.steps` and `headings.howItWorks`). Related reading's h2 is "Read more on this
+  topic."; AI Consulting lists three AI Automation use cases ("Where AI often fits first."),
   and /use-cases groups cards by each use case's `parent`. AI Consulting's "How to start" button
   reads "See packages and prices". Use cases take `proofFirst` (Law Firm SEO & GEO: its results
   right after the hero). `LinkList` rows take an optional `description`. Home goes from 16
   blocks to 10: Introduction, Core philosophy, both Interludes, "What Kivov helps you do", the
   AI Workflow Audit teaser and "Two ways to work together" are gone (the `Interlude` component
   stays, unused); Use Cases (with card lines, in Home's own order), a Results row and About Kim
-  move up; How it works steps are one line each; the Fit Check band is one column without its
-  outcome list.
+  move up; How it works steps are one line each (step 4: "We build it with you, or for you");
+  the Fit Check band is one column without its outcome list; Services is a two-column
+  `LinkList` with each service's card line (was a `CardGrid`).
 - **2026-12-02** — /lead-response-test (free Lead Response Test request page), composed from the
   kit: `<Band hero="page">`, `<Section>` + `<LedgerList>` / `<StepRows>`, the request form on the
   card surface (`cardSurface`, as on /contact), split FAQ. `FaqList` items take an optional `body`

@@ -3,7 +3,8 @@ import { cn } from "@/lib/utils";
 /*
  * Stat row — the one stat grid on the site: each cell a big display numeral
  * (the card-h3 scale, black weight) in `text-primary` over a mono uppercase
- * label, hairlines between cells. Stacked on mobile; from `md` one column per
+ * label, then an optional `note` (one short sentence: whose result, over
+ * what time) in body text, hairlines between cells. Stacked on mobile; from `md` one column per
  * stat (1–3; the row throws at build time past 3). Used by ProofSections (a
  * proof item's stats), the service pages' and Home's "Results" sections.
  *
@@ -26,7 +27,7 @@ export function StatRow({
   topRule = true,
   className,
 }: {
-  stats: { n: string; label: string }[];
+  stats: { n: string; label: string; note?: string }[];
   foot?: React.ReactNode;
   topRule?: boolean;
   className?: string;
@@ -58,6 +59,9 @@ export function StatRow({
               <p className="mt-2 font-mono text-xs font-medium tracking-[0.14em] text-caption uppercase">
                 {s.label}
               </p>
+              {s.note ? (
+                <p className="mt-2 text-base leading-relaxed text-muted-foreground">{s.note}</p>
+              ) : null}
             </div>
           ))}
         </div>

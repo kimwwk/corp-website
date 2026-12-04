@@ -6,7 +6,6 @@ import { Marker } from "@/components/marker";
 import { Reveal } from "@/components/reveal";
 import {
   Band,
-  CardGrid,
   CtaRow,
   LedgerList,
   LinkList,
@@ -39,7 +38,7 @@ import { pageMetadata } from "@/lib/seo";
  * "Contact us" plus "See all use cases" (components/templates/ctas.ts); the
  * Fit Check band keeps its own offer's CTA.
  *
- * The Services cards, Use Cases strip and Testimonials render from content/.
+ * The Services and Use Cases lists and the Testimonials render from content/.
  * Composed from the section kit (components/sections/).
  */
 
@@ -61,13 +60,22 @@ const painPoints = [
 ];
 
 const resultStats = [
-  { n: "89%", label: "Less time on follow-up emails" },
-  { n: "92%", label: "Less time typing in invoices" },
-  { n: "+88%", label: "Google clicks for a law firm" },
+  {
+    n: "89%",
+    label: "Less time on follow-up emails",
+    note: "A Toronto mortgage team: 15 to 30 minutes each, now a 2-minute review.",
+  },
+  {
+    n: "92%",
+    label: "Less time typing in invoices",
+    note: "A $10M+ revenue company: 1 hour a day, now 5 minutes.",
+  },
+  {
+    n: "+88%",
+    label: "Clicks from people looking for a lawyer",
+    note: "A real estate and family law firm, the 4 weeks to November 30, 2026 vs the 4 weeks before.",
+  },
 ];
-
-const resultsFoot =
-  "From client builds: follow-up emails for a Toronto mortgage team went from 15 to 30 minutes each to a 2-minute review, vendor invoices for a $10M+ revenue company from 1 hour a day to 5 minutes, and a law firm client's Google clicks grew from October to November 2026.";
 
 /* The Use Cases strip's order on Home (content/use-cases.ts keeps its own). */
 const homeUseCases = [
@@ -92,8 +100,8 @@ const steps = [
     body: "Sometimes it is a tool you already pay for. Sometimes it is an automation or an AI agent.",
   },
   {
-    title: "You receive a practical plan",
-    body: "Clear next steps, in order, so you know what to do first.",
+    title: "We build it with you, or for you",
+    body: "Clear next steps first. Then we build it alongside your team, or build it for you and hand it over.",
   },
 ];
 
@@ -159,7 +167,7 @@ export default function HomePage() {
 
       {/* Results — one stat row from client work */}
       <Section eyebrow="Results" title={sectionHeadings.results}>
-        <StatRow stats={resultStats} foot={resultsFoot} />
+        <StatRow stats={resultStats} />
       </Section>
 
       {/* About Kim — short founder block with the original portrait */}
@@ -260,20 +268,19 @@ export default function HomePage() {
         </Support>
       </Band>
 
-      {/* Services — the four service pages as cards (content/services.ts) */}
+      {/* Services — the four service pages as a link list with their card
+          lines (content/services.ts) */}
       <Section
         flush
-        staggered
         eyebrow={homeSections.services.eyebrow}
         title={homeSections.services.title}
         lead={homeSections.services.lead}
       >
-        <CardGrid
-          columns={4}
-          cards={servicePages.map((s) => ({
-            icon: s.icon,
-            title: s.name,
-            body: s.cardLine,
+        <LinkList
+          columns={2}
+          links={servicePages.map((s) => ({
+            label: s.name,
+            description: s.cardLine,
             href: servicePath(s.slug),
             event: "service_card_clicked",
             eventProps: { source_page: "home", service: s.slug },
