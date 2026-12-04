@@ -22,8 +22,8 @@ export const lawFirmStats: NonNullable<Proof["stats"]> = [
   },
   {
     n: "Top 3",
-    label: "New page, first week",
-    note: "A page we wrote for the firm on November 24, on the search it targets.",
+    label: "New page on Google, first week",
+    note: "A page we planned and published for the firm on November 24, on its top search.",
   },
 ];
 
