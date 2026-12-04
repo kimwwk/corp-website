@@ -107,7 +107,7 @@ export const useCases: UseCase[] = [
     ],
     closing: {
       title: "Let's look at your WordPress site.",
-      lead: "Book a free call and we will tell you what to fix first.",
+      lead: "Tell us what is happening with your site, and we will tell you what to fix first.",
     },
   },
   {
@@ -159,6 +159,7 @@ export const useCases: UseCase[] = [
       },
     ],
     proof: ["law-firm-work"],
+    proofFirst: true,
     worksWith: [
       "WordPress",
       "Google Business Profile",
@@ -196,7 +197,7 @@ export const useCases: UseCase[] = [
     ],
     closing: {
       title: "Help clients find your firm.",
-      lead: "Book a free call and we will walk through your site and your Google listing.",
+      lead: "Get in touch and we will walk through your site and your Google listing.",
     },
   },
   {
@@ -284,7 +285,7 @@ export const useCases: UseCase[] = [
     ],
     closing: {
       title: "Start with your invoice workflow.",
-      lead: "The free fit check takes 3 minutes and shows you where to start.",
+      lead: "Tell us how invoices come in today, and we will show you where to start.",
     },
   },
   {
@@ -358,7 +359,7 @@ export const useCases: UseCase[] = [
     ],
     closing: {
       title: "Take bookings while you are busy.",
-      lead: "The free fit check takes 3 minutes, and scheduling and customer questions are among the areas it covers.",
+      lead: "Tell us how calls and bookings work today, and we will show you what an AI receptionist can take on.",
     },
     links: [
       {
@@ -429,7 +430,7 @@ export const useCases: UseCase[] = [
     ],
     closing: {
       title: "Let AI draft the follow-up after every call.",
-      lead: "The free fit check shows you where your follow-ups get stuck.",
+      lead: "Tell us what happens after your calls, and we will show you where AI can draft the follow-up.",
     },
   },
 ];

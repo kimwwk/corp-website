@@ -139,8 +139,8 @@ recipes for you.
 | Page `h1` (inner pages) | `font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-[1.02] font-black tracking-[-0.022em] text-balance text-foreground` | ai-starters, about, audit, contact, book, thanks, fit-check; service + use-case heroes (`<Band hero="page">`); overview pages + resource posts (`<PageHeader>`) |
 | Feature `h2` (green bands) | `max-w-3xl font-display text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.05] font-black tracking-tight text-balance text-foreground` (`<Band>`) | featured + closing bands |
 | Section `h2` | `font-display text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.06] font-extrabold tracking-tight text-balance text-foreground` (usually `mt-5 max-w-3xl` after an eyebrow; `<Section>`) | standard cream sections |
-| Card `h3` (large) | `font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.06] font-extrabold tracking-tight text-foreground` | home offer cards |
-| Card `h3` | `font-display text-[clamp(1.55rem,3.4vw,2.5rem)] leading-[1.06] font-extrabold tracking-tight text-foreground` | ai-starters rungs, proof stat numerals (`<ProofSections>`) |
+| Card `h3` (large) | `font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.06] font-extrabold tracking-tight text-foreground` | reserved: no page uses it since Home's "Two ways to work together" rows left (2026-12-04) |
+| Card `h3` | `font-display text-[clamp(1.55rem,3.4vw,2.5rem)] leading-[1.06] font-extrabold tracking-tight text-foreground` | ai-starters rungs, stat numerals (`<StatRow>`: proof items, Results) |
 | Step numeral | `font-display text-[clamp(2.4rem,6vw,4.2rem)] leading-none font-black text-primary` (`<StepRows>`) | "How it works" ladders (home, audit) |
 | Interlude statement | `<Interlude>` component — `clamp(2rem,5.5vw,4.2rem)`, black, centered, `max-w-[16em]` | between sections |
 | Big line (pull-line) | `max-w-[24em] font-display text-[clamp(1.55rem,3.4vw,2.4rem)] leading-[1.16] font-extrabold tracking-tight text-foreground` | closing statement inside a section |
@@ -154,7 +154,7 @@ Render with **`<MonoLabel>`** (`components/sections/mono-label.tsx`) — one rec
 |---|---|
 | `eyebrow` (on cream) | `<MonoLabel>` — `font-mono text-xs font-medium tracking-[0.14em] text-primary uppercase` |
 | eyebrow on green / support / price unit | `<MonoLabel tone="caption">` — same, `text-caption` |
-| List kicker ("We look at") | `<MonoLabel tone="ink">` — same, `text-foreground` |
+| List kicker (/about's "Kivov helps clients think carefully about") | `<MonoLabel tone="ink">` — same, `text-foreground` |
 | `<Eyebrow>` component | `font-mono text-sm font-medium tracking-[0.2em] uppercase text-primary` |
 
 Tracking is `0.14em` (page labels) or `0.2em` (component eyebrows) — no other values.
@@ -179,7 +179,7 @@ constrained `max-w-2xl` (bands) or `max-w-3xl` (`<Section lead>`). Emphasis insi
 | `linkGreen` (on cream) | `inline-flex min-h-11 items-center rounded-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[7px] transition-colors hover:text-primary` (`<CtaRow>` secondary) |
 | `linkLeaf` (on green bands) | same with `decoration-brand-mint` … `hover:text-caption` (`<CtaRow tone="band">` secondary) |
 | `linkInline` (inside prose) | `rounded-sm font-medium text-primary underline decoration-2 decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary` — always via `TrackedLink` when it's a conversion link |
-| Link cue (`linkCueLabel` + `<LinkCueArrow>`, `components/sections/link-cue.tsx`) | how a link that isn't running text shows it is a link: its label in linkGreen's look (`underline decoration-primary decoration-2 underline-offset-[7px]`, `group-hover:text-primary`) + a Lucide `ArrowRight` `size-4 text-primary` right after it that nudges `group-hover:translate-x-1`. **Visible at rest** on every screen — touch has no hover. Never re-type it; three uses: `<CardGrid>` card foot ("Learn more"; not a link of its own, the whole card is the link), every `<LinkList>` row (the label is the row's name), Home's "Two ways to work together" rows (the label is the card-h3 heading; the arrow scales with it, `size-[0.75em] align-baseline`) |
+| Link cue (`linkCueLabel` + `<LinkCueArrow>`, `components/sections/link-cue.tsx`) | how a link that isn't running text shows it is a link: its label in linkGreen's look (`underline decoration-primary decoration-2 underline-offset-[7px]`, `group-hover:text-primary`) + a Lucide `ArrowRight` `size-4 text-primary` right after it that nudges `group-hover:translate-x-1`. **Visible at rest** on every screen — touch has no hover. Never re-type it; two uses: `<CardGrid>` card foot ("Learn more"; not a link of its own, the whole card is the link), every `<LinkList>` row (the label is the row's name). Scaled to a heading, the arrow takes `size-[0.75em] align-baseline` |
 
 **Touch targets.** CTA text links keep linkGreen's `min-h-11`. Small standalone links are at
 least 24px tall: `inline-flex min-h-6 items-center`. The footer wordmark link is
@@ -236,6 +236,17 @@ New sections are **composed from these**, never re-typed from the recipes above:
 - **`StatementRows`** — title-left / body-right hairline rows with 40ms stagger; titles are
   plain row headings (service "How to start" package names included), never links
 - **`StepRows`** — the huge-numeral "How it works" ladder
+- **`StatRow`** — the one stat grid on the site: each cell a big numeral (`text-[clamp(1.55rem,3.4vw,2.5rem)]
+  font-black text-primary tabular-nums`) over a mono uppercase caption label, then an optional
+  `note` (one short sentence: whose result, or what the number means for the client) in body text (`mt-2 text-base
+  leading-relaxed text-muted-foreground`, normal case), hairlines between
+  cells (`border-t` on mobile, `md:border-l md:pl-6` from `md`), the row ruled top and bottom.
+  A funnel reads left to right (seen → visits → enquiries).
+  Stacked on mobile; from `md` one column per stat (`md:grid-cols-2` for 2, `md:grid-cols-3` for
+  3; it throws past 3). Optional `foot`: the mono footnote (`mt-4 font-mono text-xs font-medium
+  text-caption`) under the row. `topRule={false}` drops its top margin and hairline when a bordered
+  row sits right above (the proof delta). Used by `ProofSections` and the "Results" sections
+  (vocabulary #13)
 - **`CardGrid`** — vocabulary #5 as a component: link cards on the card surface (below) at
   `p-7 md:p-8`, with the link-card lift. Top to bottom: an optional **icon tile** (`LinkCard.icon`,
   a content key mapped to its Lucide icon in `components/sections/card-icon.tsx`: a `size-11
@@ -253,11 +264,14 @@ New sections are **composed from these**, never re-typed from the recipes above:
   "Related reading" post) lines up with the text above it instead of reading as half of a
   two-column grid. The whole card is its one tracked CTA; no filled-primary inside
 - **`LinkList`** — the ledger list's linked twin: hairline rows of tracked links, each name in
-  the link cue (underline + arrow, visible at rest), 1–3 columns, ≥44px rows (Home "Use Cases"
-  strip)
+  the link cue (underline + arrow, visible at rest), 1–3 columns, ≥44px rows (Home's Services
+  list, 2 columns, and Use Cases list). A row's optional `description` sits under the name in
+  body size, `text-muted-foreground`, inside the same link (Home: each service's and use case's
+  card line)
 - **`TestimonialGrid`** — vocabulary #8, the multi-quote sibling of the pull-quote; cells align
   to the top (`items-start`), so each name follows its own quote
-- **`ProofSections`** — vocabulary #9: labelled proof items from `content/proof.ts`
+- **`ProofSections`** — vocabulary #9: labelled proof items from `content/proof.ts`; `flushFirst`
+  when it follows a band (a use case with `proofFirst` shows its proof right after the hero)
 - **`FaqList`** — the hairline accordion FAQ (eyebrow "FAQ"); plain-text answers feed FAQPage JSON-LD.
   An answer that needs inline links passes them as an optional `body` (links in `linkInline`), which
   renders in place of the plain `answer`; `answer` stays the text the JSON-LD reads.
@@ -312,9 +326,16 @@ their colors.
 - **One primary button per section.** Secondary action = `linkGreen`/`linkLeaf` text link.
 - **At most 2 CTAs per section** (a CTA = a button or a CTA-styled text link; inline prose links
   and the one CTA per card in a card grid don't count). The second only when it is relevant to
-  this page's reader; if it isn't, the section has 1. Website and app pages (their use cases and
-  posts too) show "Book a free call" alone in the hero; fit-check-led pages pair "Free Fit Check"
-  with "Or book a free call". Service "How to start" keeps one CTA.
+  this page's reader; if it isn't, the section has 1.
+- **Hero and closing bands lead with "Contact us"** (2026-12-04, Kim): the pill "Contact us"
+  (`/contact`, `contact_cta_clicked`) plus the text link "See all use cases" (`/use-cases`,
+  `use_cases_cta_clicked`), both with `{ source_page, cta_location }`, from `leadCtas()` in
+  `components/templates/ctas.ts`. Every service, use-case and resource-post page, the /services
+  and /resources overviews, Home and /about's closing band; /use-cases shows "Contact us" alone
+  (the link would point at itself). Sections about one offer keep their own CTA: Home's Fit Check
+  band, service "How to start" (one CTA: "Book a free call", "See packages and prices" or the
+  offer's price card), and the /audit, /ai-starters, /fit-check, /contact, /book and
+  /lead-response-test pages.
   *Card-grid exception:* in a card grid each card may carry one CTA; at most one filled-primary
   per surface (featured card filled, others outline / band-pill).
 
@@ -422,8 +443,8 @@ Every page is composed from these shapes (via the section kit). A "new page" = t
    same radius (its `deep` tone is this green variant).
 6. **Closing CTA band** — `<Band eyebrow=… title=… depth=…>` (home adds `breathe`): mono eyebrow ("Next step" on Home, /audit and every template page; /ai-starters keeps its own), feature `h2`,
    short lead, `<CtaRow tone="band">` with one primary (+ at most one relevant secondary text
-   link — e.g. "Or book a free call" on fit-check-led pages, the link back to Website Management
-   on its use cases), `<Support>`. **Closing bands are left-aligned on every page** (home included, 2026-08-10).
+   link — "Contact us" + "See all use cases" on Home, /about and every template page, see the
+   Buttons rule, 2026-12-04), `<Support>`. **Closing bands are left-aligned on every page** (home included, 2026-08-10).
 7. **Pull-quote (testimonial)** — `<Section eyebrow=… title=…>` → `<figure>` with the
    quote in the **big-line recipe** inside a `<blockquote>`, then a hairline `<figcaption>`
    (`border-t border-border pt-5`): name in `font-medium text-foreground` + role as
@@ -441,17 +462,18 @@ Every page is composed from these shapes (via the section kit). A "new page" = t
 9. **Proof item** — `<ProofSections>`: one cream `<Section>` per item, eyebrow = its label
    (Client build · Track record · Our product · Demo · Capability; never "Case Study"),
    h2 = title, lead, then optional before → after delta row (the arrow wraps with the "after"
-   pill, never alone at a line end), 3-up stat row (card-h3 numerals
-   in `text-primary`), mono footnote, row-heading pull-line. "Our product" items group into one
+   pill, never alone at a line end), stat row + mono footnote (`<StatRow>`), row-heading
+   pull-line. "Our product" items group into one
    Section of `ShowcaseProducts` cards (product names `h3` under the shared h2).
 10. **Link cards / link list** — `<CardGrid>` for pages with a line each (services, use cases,
-    posts), `<LinkList>` for a bare strip of names. Every card section has a heading. The
+    posts), `<LinkList>` for hairline rows of names, each optionally with its line (Home's
+    Services and Use Cases lists). Every card section has a heading. The
     overview pages with one card group (/services, /resources) set the cards straight under the
     page header (`flush`, no top padding, no visible header) with an `sr-only` h2
     (`Overview.cardsLabel`); /use-cases gives each group its service name as the eyebrow and an
     h2 from `Overview.groupTitles`. Service and use-case pages carry a "Related reading" section
-    (`RelatedReading` in `components/templates/`: standard section, eyebrow + h2 "Related
-    questions, answered.", `<CardGrid>` of post name + cardLine) just before the FAQ, listing
+    (`RelatedReading` in `components/templates/`: standard section, eyebrow + h2 "Read more on
+    this topic.", `<CardGrid>` of post name + cardLine) just before the FAQ, listing
     the posts whose `related` is that page (a service page also lists the posts whose `related`
     is one of its use cases, each post once); no post, no section.
 11. **Short answer panel** — a resource post's answer up front: a `rounded-2xl bg-secondary p-7
@@ -461,12 +483,17 @@ Every page is composed from these shapes (via the section kit). A "new page" = t
 12. **FAQ split** — every FAQ section (eyebrow "FAQ"): `<Section layout="split" staggered eyebrow=…
     title=… lead=…>` → `<FaqList split>`. The header sticks in the left five columns on `lg`
     while the questions scroll beside it (service pages, use-case pages, /ai-starters).
+13. **Results** — `<Section eyebrow="Results" title={sectionHeadings.results}>` ("Results from
+    client work.") → `<StatRow stats foot>`: Home (after the Use Cases list) and the service
+    pages that have `results` (right after Pain points, before Use cases). Each stat's `note`
+    says whose result it is and over what time; the optional foot names the data source.
 
 Page templates (`components/templates/`) fix the section order for service, use-case,
 resource-post and overview pages; copy comes from `content/`.
 
 Canonical page rhythm (see home): hero band → cream sections alternating `border-t` →
-featured band mid-page → interlude → cream sections → closing CTA band.
+featured band mid-page → cream sections → closing CTA band. Results come early: Home shows its
+Results by the fourth section, service pages right after Pain points.
 
 ---
 
@@ -532,6 +559,26 @@ One system, defined in `app/globals.css`:
 
 ## Changelog
 
+- **2026-12-04** — Engagement update (Kim: "in relevant page, primary CTA change to contact us.
+  secondary change to go to use cases."). Hero and closing bands lead with "Contact us" +
+  "See all use cases" (`leadCtas()`; /use-cases: "Contact us" alone); the fit-check-led and
+  call-led split is gone, with `fitCheckCta`, `bookCallLinkCta` and `startsWithCall`. Use-case
+  closing bands lose the parent-service link. Closing-band leads that named the Fit Check or a
+  call now invite contact. New kit component `StatRow` (the stat grid `ProofSections` rendered,
+  extracted; columns follow the count; an optional one-sentence `note` per stat; optional foot)
+  and vocabulary #13 Results. Service pages run hero · Pain points · Results (when the service
+  has `results`) · Use cases · What's included · Proof …; their "How it works" section is gone
+  (with `Service.steps` and `headings.howItWorks`). Related reading's h2 is "Read more on this
+  topic."; AI Consulting lists three AI Automation use cases ("Where AI often fits first."),
+  and /use-cases groups cards by each use case's `parent`. AI Consulting's "How to start" button
+  reads "See packages and prices". Use cases take `proofFirst` (Law Firm SEO & GEO: its results
+  right after the hero). `LinkList` rows take an optional `description`. Home goes from 16
+  blocks to 10: Introduction, Core philosophy, both Interludes, "What Kivov helps you do", the
+  AI Workflow Audit teaser and "Two ways to work together" are gone (the `Interlude` component
+  stays, unused); Use Cases (with card lines, in Home's own order), a Results row and About Kim
+  move up; How it works steps are one line each (step 4: "We build it with you, or for you");
+  the Fit Check band is one column without its outcome list; Services is a two-column
+  `LinkList` with each service's card line (was a `CardGrid`).
 - **2026-12-02** — /lead-response-test (free Lead Response Test request page), composed from the
   kit: `<Band hero="page">`, `<Section>` + `<LedgerList>` / `<StepRows>`, the request form on the
   card surface (`cardSurface`, as on /contact), split FAQ. `FaqList` items take an optional `body`
@@ -594,7 +641,8 @@ One system, defined in `app/globals.css`:
   2). Website and app pages, their use cases and posts show "Book a free call" alone in the hero
   ("Or see where AI fits your work" is gone, with `fitCheckLinkCta`); service heroes drop "See AI
   Starters"; fit-check-led use cases close with "Free Fit Check" + "Or book a free call" and no
-  parent-service link. Service "How to start" package names are plain row headings: the row
+  parent-service link. *(Hero and closing-band CTAs superseded 2026-12-04: "Contact us" + "See all
+  use cases" everywhere.)* Service "How to start" package names are plain row headings: the row
   `link` on `StatementRows`, the row-heading link recipe, `packageLinkCta` and `PackageHref` are
   removed.
 

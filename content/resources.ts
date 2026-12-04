@@ -81,7 +81,7 @@ export const resources: ResourcePost[] = [
     related: { kind: "service", slug: "website-management" },
     closing: {
       title: "Make your business easy to recommend.",
-      lead: "Book a free call and we will check what AI says about your business.",
+      lead: "Get in touch and we will check what AI says about your business.",
     },
   },
   {
@@ -144,7 +144,7 @@ export const resources: ResourcePost[] = [
     related: { kind: "service", slug: "ai-automation" },
     closing: {
       title: "Find your first workflow.",
-      lead: "The free fit check takes 3 minutes and points to one practical place to begin.",
+      lead: "Tell us about one process, and we will point to one practical place to begin.",
     },
   },
   {
@@ -210,7 +210,7 @@ export const resources: ResourcePost[] = [
     related: { kind: "use-case", slug: "wordpress-support" },
     closing: {
       title: "Want a second pair of eyes on your site?",
-      lead: "Book a free call and we will look at your site together.",
+      lead: "Get in touch and we will look at your site together.",
     },
   },
 ];

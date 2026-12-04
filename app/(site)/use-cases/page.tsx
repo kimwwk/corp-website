@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { OverviewPage } from "@/components/templates/overview-page";
 import { overviews } from "@/content/overviews";
 import { services } from "@/content/services";
-import { getUseCaseBySlug, pathForUseCase } from "@/content/use-cases";
+import { pathForUseCase, useCases } from "@/content/use-cases";
 import { pageMetadata } from "@/lib/seo";
 
-/* Use cases overview: the use-case pages as cards, grouped by the service
-   each one links back to. */
+/* Use cases overview: the use-case pages as cards, grouped by their parent
+   service (`UseCase.parent`). A service page may also list use cases it is
+   not the parent of (AI Consulting), so the groups follow `parent`, not
+   `Service.useCases`; each use case appears once. */
 export const metadata: Metadata = pageMetadata({
   title: overviews.useCases.title,
   description: overviews.useCases.description,
@@ -16,11 +18,12 @@ export const metadata: Metadata = pageMetadata({
 
 export default function UseCasesOverviewPage() {
   const groups = services
-    .filter((s) => s.useCases.length > 0)
-    .map((s) => ({
+    .map((s) => ({ service: s, cases: useCases.filter((u) => u.parent === s.slug) }))
+    .filter(({ cases }) => cases.length > 0)
+    .map(({ service: s, cases }) => ({
       label: s.name,
       title: overviews.useCases.groupTitles?.[s.slug],
-      cards: s.useCases.map(getUseCaseBySlug).map((u) => ({
+      cards: cases.map((u) => ({
         icon: u.icon,
         title: u.name,
         body: u.cardLine,

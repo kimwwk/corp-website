@@ -14,10 +14,12 @@ export const sectionHeadings = {
   toolOrDone: "Sometimes a tool is enough. Here is how to tell.",
   worksWith: "The tools it works with.",
   /** Service and use-case pages. */
-  relatedReading: "Related questions, answered.",
+  relatedReading: "Read more on this topic.",
   /** Resource posts. */
   postRelated: "Want this done for your business?",
   postLinkedIn: "Join the conversation on LinkedIn.",
+  /** "Results" stat rows: Home and the service pages that have results. */
+  results: "Results from client work.",
   /** Proof: the "Our product" group (App Development). */
   ourProducts: "Products we have built.",
 };

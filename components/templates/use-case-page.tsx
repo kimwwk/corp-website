@@ -9,12 +9,11 @@ import {
   StatementRows,
   StepRows,
 } from "@/components/sections";
-import { leadCtas, startsWithCall } from "@/components/templates/ctas";
+import { leadCtas } from "@/components/templates/ctas";
 import { RelatedReading } from "@/components/templates/related-reading";
 import { TrackedLink } from "@/components/tracked-link";
 import { proofItems } from "@/content/proof";
 import { sectionHeadings } from "@/content/section-headings";
-import { serviceBySlug, servicePath } from "@/content/services";
 import { isTodo, type UseCase } from "@/content/types";
 import { pathForUseCase } from "@/content/use-cases";
 import { breadcrumbs, faqPage } from "@/lib/seo";
@@ -25,19 +24,17 @@ import { breadcrumbs, faqPage } from "@/lib/seo";
  * set it up · extra section (only when the page has one, e.g. WordPress
  * website design) · Tool or done for you? (research pages only) · Proof (if
  * any) · Works with · Related reading (only when a resource post's `related`
- * is this use case) · Questions · closing band.
+ * is this use case) · Questions · closing band. A page with `proofFirst`
+ * (Law Firm SEO & GEO) shows its proof right after the hero band instead,
+ * so the results come first; The problem then takes a border-t.
  *
  * Headings: every section is eyebrow → h2. The problem, How we set it up and
  * Questions take `useCase.headings`; Tool or done for you?, Works with and
  * Related reading use the shared strings in `content/section-headings.ts`.
  * Questions is a split section.
  *
- * CTAs: at most 2 per section (see ctas.ts). Use cases whose parent service
- * starts with a call and a quote (Website Management: WordPress Support, Law
- * Firm SEO & GEO) show "Book a free call" alone in the hero, and "Book a free
- * call" plus the link back to the parent service in the closing band. The
- * rest show "Free Fit Check" plus "Or book a free call" in both, with no
- * parent-service link.
+ * CTAs: at most 2 per section (see ctas.ts). Hero and closing band: "Contact
+ * us" plus "See all use cases", on every use case.
  *
  * Inline links: `useCase.links` turns one phrase in a problem paragraph or
  * an FAQ answer into a tracked linkInline link (e.g. AI Receptionist → the
@@ -78,11 +75,10 @@ function withLink(
 export function UseCasePage({ useCase }: { useCase: UseCase }) {
   const src = useCase.slug;
   const path = pathForUseCase(useCase.slug);
-  const parent = serviceBySlug(useCase.parent);
   const proof = proofItems(useCase.proof);
-  const bookFirst = startsWithCall(parent);
-  const hero = leadCtas(bookFirst, src, "hero", true);
-  const closing = leadCtas(bookFirst, src, "bottom_cta");
+  const proofFirst = Boolean(useCase.proofFirst && proof.length);
+  const hero = leadCtas(src, "hero", true);
+  const closing = leadCtas(src, "bottom_cta");
   const extra = useCase.extraSection;
   const h = useCase.headings;
   const faqsForLd = useCase.faqs
@@ -123,8 +119,11 @@ export function UseCasePage({ useCase }: { useCase: UseCase }) {
         />
       </Band>
 
+      {/* 1b — Proof, when the page shows its results first */}
+      {proofFirst ? <ProofSections items={proof} sourcePage={src} flushFirst /> : null}
+
       {/* 2 — The problem */}
-      <Section flush eyebrow="The problem" title={h.problem}>
+      <Section flush={!proofFirst} eyebrow="The problem" title={h.problem}>
         <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed">
           {useCase.problem.map((paragraph, i) => (
             <p key={i}>{withLink(paragraph, links, src, "problem") ?? paragraph}</p>
@@ -164,8 +163,8 @@ export function UseCasePage({ useCase }: { useCase: UseCase }) {
         </Section>
       ) : null}
 
-      {/* 5 — Proof (if any) */}
-      <ProofSections items={proof} sourcePage={src} />
+      {/* 5 — Proof (if any, and not shown first) */}
+      {proofFirst ? null : <ProofSections items={proof} sourcePage={src} />}
 
       {/* 6 — Works with */}
       {useCase.worksWith.length ? (
@@ -190,7 +189,7 @@ export function UseCasePage({ useCase }: { useCase: UseCase }) {
         </Section>
       ) : null}
 
-      {/* 8 — Closing band: book-first pages add the link back to the parent service */}
+      {/* 8 — Closing band */}
       <Band eyebrow="Next step" title={useCase.closing.title} depth="top-left">
         {useCase.closing.lead ? (
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">
@@ -201,22 +200,7 @@ export function UseCasePage({ useCase }: { useCase: UseCase }) {
           tone="band"
           className="mt-10"
           primary={closing.primary}
-          secondary={
-            bookFirst
-              ? [
-                  {
-                    label: parent.name,
-                    href: servicePath(parent.slug),
-                    event: "service_link_clicked",
-                    eventProps: {
-                      source_page: src,
-                      cta_location: "bottom_cta",
-                      service: parent.slug,
-                    },
-                  },
-                ]
-              : closing.secondary
-          }
+          secondary={closing.secondary}
         />
       </Band>
     </>

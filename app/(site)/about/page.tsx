@@ -17,6 +17,7 @@ import {
   MonoLabel,
   Section,
 } from "@/components/sections";
+import { leadCtas } from "@/components/templates/ctas";
 
 /*
  * About Kim — the identity page of the 002 split (report 2026-07-26): bio,
@@ -53,6 +54,9 @@ const aboutJsonLd = [
     mainEntity: { "@id": PERSON_ID },
   },
 ];
+
+/* The closing band's CTAs: "Contact us" plus "See all use cases" (ctas.ts). */
+const closing = leadCtas("about", "founder_band");
 
 export default function AboutPage() {
   return (
@@ -247,18 +251,8 @@ export default function AboutPage() {
         <CtaRow
           tone="band"
           className="mt-10"
-          primary={{
-            label: "Take the Free Workflow Fit Check",
-            href: "/fit-check",
-            event: "fit_check_cta_clicked",
-            eventProps: { source_page: "about", cta_location: "founder_band" },
-          }}
-          secondary={{
-            label: "Explore the AI Workflow Audit",
-            href: "/audit",
-            event: "audit_cta_clicked",
-            eventProps: { source_page: "about", cta_location: "founder_band" },
-          }}
+          primary={closing.primary}
+          secondary={closing.secondary}
         />
       </Band>
     </>

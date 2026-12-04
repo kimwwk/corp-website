@@ -78,7 +78,8 @@ export type Proof = {
   /** Before → after delta row (the client-build recipe). */
   from?: string;
   to?: string;
-  stats?: { n: string; label: string }[];
+  /** Rendered by StatRow; `note` is one short sentence under the label. */
+  stats?: { n: string; label: string; note?: string }[];
   /** Small mono footnote under the stats, e.g. "A worked example …". */
   foot?: string;
   /** Closing pull-line under the item. */
@@ -165,23 +166,27 @@ export type Service = {
   headings: {
     painPoints: string;
     included: string;
-    howItWorks: string;
     useCases?: string;
     howToStart: string;
     questions: string;
   };
+  /** "Results": a stat row (1–3 stats, each with an optional one-sentence
+      `note`) and an optional source footnote, rendered right after Pain
+      points. None: no Results section. */
+  results?: { stats: { n: string; label: string; note?: string }[]; foot?: string };
   /** "Pain points": 4–6 problems this service fixes. */
   problems: string[];
   /** "What's included": one row each. */
   included: { title: string; body: string }[];
-  /** "How it works": 4 steps. */
-  steps: { title: string; body: string }[];
+  /** "Use cases": the cards, in order. A use case belongs to one service
+      (`UseCase.parent`, which groups it on /use-cases) but may be listed on
+      other service pages too (AI Consulting lists AI Automation's). */
   useCases: UseCaseSlug[];
   proof: ProofId[];
   /** "How to start": packages (one line each, the package name a plain row heading) or a
       quote after a free call. An `offer` is a price card under the lines (AI Automation:
       Build For You) whose button is the section's one CTA; without one, the section's CTA is
-      "See AI Starters" (AI Consulting). */
+      "See packages and prices" (AI Consulting). */
   howToStart:
     | {
         kind: "packages";
@@ -220,6 +225,9 @@ export type UseCase = {
   /** One extra section after "How we set it up", e.g. WordPress website design. */
   extraSection?: { eyebrow: string; title: string; body: string[] };
   proof: ProofId[];
+  /** Render the proof right after the hero band (results first) instead of
+      after "Tool or done for you?". */
+  proofFirst?: boolean;
   /** "Works with": the tools it connects to. */
   worksWith: string[];
   /** Up to 5. */

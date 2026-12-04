@@ -7,6 +7,26 @@ import type { Proof, ProofId } from "@/content/types";
  * shows. The "Coaching cards" track-record item was dropped. The law firm
  * item is new and never names the client.
  */
+/* The law firm's results: the `law-firm-work` item and Website Management's
+   Results section show the same three stats. */
+export const lawFirmStats: NonNullable<Proof["stats"]> = [
+  {
+    n: "+26%",
+    label: "Times shown in Google legal searches",
+    note: "More people looking for a lawyer see the firm.",
+  },
+  {
+    n: "+84%",
+    label: "Times shown in Google's AI answers",
+    note: "More people see the firm when Google answers with AI.",
+  },
+  {
+    n: "+88%",
+    label: "Google clicks from legal searches",
+    note: "More people visit the website: more potential clients coming in.",
+  },
+];
+
 export const proof: Proof[] = [
   {
     id: "executive-assistant",
@@ -40,8 +60,10 @@ export const proof: Proof[] = [
   {
     id: "law-firm-work",
     label: "Client build",
-    title: "Law firm work: website, SEO and AI search",
-    body: "For a law firm client, we fixed the contact forms and their emails, made every phone number tappable and tracked, set up Search Console and Bing, rewrote the Google Business Profile description, put the firm's Google reviews on its homepage, and we publish its posts with the lawyer's wording unchanged.",
+    title: "Results for a Canadian real estate and family law firm.",
+    body: "We set up tracking, so the firm knows where each enquiry comes from. We also fix technical issues, check that every call and form reaches the firm, and manage its Google Business Profile, content and website.",
+    stats: lawFirmStats,
+    pullLine: "The firm now gets more enquiries than before.",
   },
   {
     id: "conversational-ai",

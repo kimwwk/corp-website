@@ -9,12 +9,12 @@ import {
   Section,
   type LinkCard,
 } from "@/components/sections";
-import { leadCtas, startsWithCall } from "@/components/templates/ctas";
+import { leadCtas } from "@/components/templates/ctas";
 import { TrackedLink } from "@/components/tracked-link";
 import { resourcePath } from "@/content/resources";
 import { sectionHeadings } from "@/content/section-headings";
 import { serviceBySlug, servicePath } from "@/content/services";
-import type { ResourcePost, ServiceSlug } from "@/content/types";
+import type { ResourcePost } from "@/content/types";
 import { getUseCaseBySlug, pathForUseCase } from "@/content/use-cases";
 import { article, breadcrumbs, person } from "@/lib/seo";
 
@@ -25,10 +25,8 @@ import { article, breadcrumbs, person } from "@/lib/seo";
  * (only when the post has one) · closing band.
  *
  * Analytics: `source_page` is `resource_<slug>`, because a post can share its
- * slug with a service (`ai-automation`). Posts whose related page is, or
- * belongs to, a service that starts with a call and a quote (Website
- * Management) show "Book a free call" alone in the closing band; the rest
- * show "Free Fit Check" plus "Or book a free call" (see ctas.ts).
+ * slug with a service (`ai-automation`). The closing band shows "Contact us"
+ * plus "See all use cases" on every post (see ctas.ts).
  */
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -41,13 +39,6 @@ function formatDate(date: string) {
     day: "numeric",
     timeZone: "UTC",
   });
-}
-
-/** The service a post's related page is, or belongs to. */
-function relatedService(post: ResourcePost): ServiceSlug {
-  return post.related.kind === "service"
-    ? post.related.slug
-    : getUseCaseBySlug(post.related.slug).parent;
 }
 
 function relatedCard(post: ResourcePost, sourcePage: string): LinkCard {
@@ -83,11 +74,7 @@ function relatedCard(post: ResourcePost, sourcePage: string): LinkCard {
 export function ResourcePostPage({ post }: { post: ResourcePost }) {
   const src = `resource_${post.slug}`;
   const path = resourcePath(post.slug);
-  const closing = leadCtas(
-    startsWithCall(serviceBySlug(relatedService(post))),
-    src,
-    "bottom_cta",
-  );
+  const closing = leadCtas(src, "bottom_cta");
   const jsonLd = [
     breadcrumbs(path, post.name, [{ path: "/resources", name: "Resources" }]),
     article({
