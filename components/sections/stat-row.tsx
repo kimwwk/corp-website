@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
  * (the card-h3 scale, black weight) in `text-primary` over a mono uppercase
  * label, then an optional `note` (one short sentence: whose result, over
  * what time) in body text, hairlines between cells. Stacked on mobile; from `md` one column per
- * stat (1–3; the row throws at build time past 3). Used by ProofSections (a
+ * stat (1–4; the row throws at build time past 4). Used by ProofSections (a
  * proof item's stats), the service pages' and Home's "Results" sections.
  *
  * `topRule` (default on) opens the row with its own hairline and top margin;
@@ -13,12 +13,13 @@ import { cn } from "@/lib/utils";
  * above (the delta's `border-y` is the line). The optional `foot` is the mono
  * footnote under the row (an empty `stats` renders the foot alone).
  */
-const MAX_STATS = 3;
+const MAX_STATS = 4;
 
 const columnClasses = {
   1: "",
   2: "md:grid-cols-2",
   3: "md:grid-cols-3",
+  4: "md:grid-cols-4",
 } as const;
 
 export function StatRow({

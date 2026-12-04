@@ -73,7 +73,7 @@ const resultStats = [
   {
     n: "+88%",
     label: "Google clicks from legal searches",
-    note: "A Canadian real estate and family law firm, the 4 weeks to November 30, 2026 vs the 4 weeks before.",
+    note: "A Canadian real estate and family law firm: more potential clients visiting its website.",
   },
 ];
 

@@ -11,24 +11,29 @@ import type { Proof, ProofId } from "@/content/types";
    Results section show the same three stats and footnote. */
 export const lawFirmStats: NonNullable<Proof["stats"]> = [
   {
-    n: "+88%",
-    label: "Google clicks from legal searches",
-    note: "The 4 weeks to November 30, 2026 vs the 4 weeks before.",
-  },
-  {
     n: "+26%",
     label: "Times shown in Google legal searches",
-    note: "Same 4 weeks.",
+    note: "More people looking for a lawyer see the firm.",
   },
   {
-    n: "Top 3",
-    label: "New page on Google, first week",
-    note: "A page we planned and published for the firm on November 24, on the search it showed up in most.",
+    n: "+84%",
+    label: "Times shown in Google's AI answers",
+    note: "More people see the firm when Google answers with AI.",
+  },
+  {
+    n: "+88%",
+    label: "Google clicks from legal searches",
+    note: "More people visit the website: more potential clients coming in.",
+  },
+  {
+    n: "+41%",
+    label: "Visits from AI assistants like ChatGPT",
+    note: "More people reach the website from ChatGPT.",
   },
 ];
 
 export const lawFirmFoot =
-  "Google Search Console data for a Canadian real estate and family law firm, counting searches in Canada for legal services, such as \"real estate lawyer\".";
+  'Google Search Console and Google Analytics, Canada, the month to late November 2026 vs the month before. Legal searches are searches for legal services, such as "real estate lawyer".';
 
 export const proof: Proof[] = [
   {
@@ -64,9 +69,10 @@ export const proof: Proof[] = [
     id: "law-firm-work",
     label: "Client build",
     title: "Results for a Canadian real estate and family law firm.",
-    body: "The firm now gets more enquiries than before. For this firm, we fixed the contact forms and their emails, made every phone number tappable and tracked, set up Search Console and Bing, rewrote the Google Business Profile description, put the firm's Google reviews on its homepage, and we publish its posts with the lawyer's wording unchanged.",
+    body: "We set up tracking, so the firm knows where each enquiry comes from. We also fix technical issues, check that every call and form reaches the firm, and manage its Google Business Profile, content and website.",
     stats: lawFirmStats,
     foot: lawFirmFoot,
+    pullLine: "The firm now gets more enquiries than before.",
   },
   {
     id: "conversational-ai",
